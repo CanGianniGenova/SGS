@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Society for Grand Strategy | Grand Strategy Cemiyeti</title>
+  <meta name="description" content="The Society for Grand Strategy is an independent thought and research community dedicated to interdisciplinary studies in intelligence studies, security, and strategy." />
+
+  <!-- Google Fonts: Cormorant Garamond & Jost -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FCFCFA',
+            surface: '#F5F5F2',
+            elevated: '#FFFFFF',
+            hairline: '#E5E5DF',
+            ink: '#141619',
+            mutedink: '#4D525A',
+            navy: '#192D42',
+            editorial: '#8C5A3C',
+            editorialtint: '#F7F2EE'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Jost"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #FCFCFA;
+      --bg-surface: #F5F5F2;
+      --bg-elevated: #FFFFFF;
+      --border-hairline: #E5E5DF;
+      --text-ink: #141619;
+      --text-muted: #4D525A;
+      --accent-navy: #192D42;
+      --accent-editorial: #8C5A3C;
+      --accent-tint: #F7F2EE;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+      font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+      font-weight: 400;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    .desktop-nav { display: none; }
+    .mobile-nav-toggle { display: inline-flex; }
+    @media (min-width: 900px) {
+      .desktop-nav { display: flex; }
+      .mobile-nav-toggle { display: none; }
+    }
+
+    .nav-dropdown-wrapper { position: relative; }
+    .nav-dropdown-panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 315px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      padding: 0.45rem 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      z-index: 60;
+      box-shadow: 0 8px 24px rgba(20, 22, 25, 0.04);
+    }
+    .nav-dropdown-wrapper:hover .nav-dropdown-panel,
+    .nav-dropdown-wrapper:focus-within .nav-dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav-subdropdown-wrapper { position: relative; }
+    .nav-subdropdown-panel {
+      position: absolute;
+      top: -0.45rem;
+      left: 100%;
+      min-width: 240px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      padding: 0.45rem 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      z-index: 70;
+      box-shadow: 0 8px 24px rgba(20, 22, 25, 0.04);
+    }
+    .nav-subdropdown-wrapper:hover .nav-subdropdown-panel,
+    .nav-subdropdown-wrapper:focus-within .nav-subdropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    .prose-editorial p {
+      margin-bottom: 1.25rem;
+      color: var(--text-ink);
+      font-size: 1.03rem;
+      line-height: 1.78;
+    }
+    .prose-editorial h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .portrait-bw {
+      filter: grayscale(100%) contrast(1.06);
+      -webkit-filter: grayscale(100%) contrast(1.06);
+      transition: filter 0.25s ease;
+    }
+
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-canvas text-ink selection:bg-editorialtint selection:text-ink">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-canvas/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 sm:h-24 flex items-center justify-between gap-6">
+      <a href="#home" data-route="home" aria-label="Society for Grand Strategy Home" class="inline-flex items-center shrink-0 focus:outline-none">
+        <span id="header-logo-slot"></span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="desktop-nav items-center gap-7 xl:gap-8">
+        <div id="desktop-nav-items" class="flex items-center gap-7 xl:gap-8"></div>
+        <div class="flex items-center gap-2 pl-4 border-l border-hairline text-xs tracking-[0.16em] uppercase font-medium">
+          <button type="button" data-lang="en" id="lang-btn-en" class="py-1 cursor-pointer transition-colors">EN</button>
+          <span class="text-mutedink/40">|</span>
+          <button type="button" data-lang="tr" id="lang-btn-tr" class="py-1 cursor-pointer transition-colors">TR</button>
+        </div>
+      </nav>
+
+      <div class="mobile-nav-toggle items-center gap-4">
+        <div class="flex items-center gap-1.5 text-xs tracking-[0.15em] uppercase font-medium">
+          <button type="button" data-lang="en" id="mobile-lang-en" class="py-1">EN</button>
+          <span class="text-mutedink/40">|</span>
+          <button type="button" data-lang="tr" id="mobile-lang-tr" class="py-1">TR</button>
+        </div>
+        <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2 border border-hairline text-ink hover:bg-surface">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu-drawer" class="hidden border-t border-hairline bg-elevated px-5 py-6">
+      <div id="mobile-nav-items" class="space-y-4"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-main" class="flex-1"></main>
+
+  <!-- Institutional Footer -->
+  <footer class="border-t border-hairline bg-surface mt-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-hairline">
+        <div class="lg:col-span-4 space-y-4">
+          <a href="#home" data-route="home" aria-label="Society for Grand Strategy Home" class="inline-block">
+            <span id="footer-logo-slot"></span>
+          </a>
+          <p id="footer-description" class="text-sm text-mutedink leading-relaxed max-w-sm"></p>
+        </div>
+        <div id="footer-nav-columns" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8"></div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-mutedink">
+        <div id="footer-copyright"></div>
+        <div class="flex items-center gap-6">
+          <button type="button" data-legal="privacy" id="footer-privacy-btn" class="hover:text-ink underline-offset-4 hover:underline cursor-pointer"></button>
+          <button type="button" data-legal="terms" id="footer-terms-btn" class="hover:text-ink underline-offset-4 hover:underline cursor-pointer"></button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal Modal -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4">
+    <div class="bg-elevated border border-hairline max-w-2xl w-full p-7 sm:p-9 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-hairline mb-5">
+        <h2 id="legal-modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-ink"></h2>
+        <button type="button" id="legal-modal-close" class="text-xs uppercase tracking-[0.15em] text-mutedink hover:text-ink px-2 py-1 border border-hairline cursor-pointer">
+          Close
+        </button>
+      </div>
+      <div id="legal-modal-body" class="prose-editorial text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      lang: 'en',
+      route: 'home',
+      articleId: null,
+      searchQuery: '',
+      openFaq: 0,
+      mobileMenuOpen: false
+    };
+
+    function renderLogoSvg(heightPx = 52) {
+      return `
+        <img
+          src="./logo.png"
+          alt="Society for Grand Strategy"
+          style="height: ${heightPx}px;"
+          class="w-auto block mix-blend-multiply"
+        />
+      `;
+    }
+
+    const CONTENT = {
+      en: {
+        institutionName: 'Society for Grand Strategy',
+        shortCode: 'SGS',
+        nav: {
+          aboutUs: 'About Us',
+          aboutSgs: 'About SGS',
+          ourVision: 'Our Vision',
+          ourMission: 'Our Mission',
+          foundingCharter: 'Founding Charter',
+          codeOfConduct: 'Code of Conduct',
+          academicEthics: 'Academic Ethics Guidelines',
+          founders: 'Founders',
+          academicBoard: 'Academic Board',
+          ourPrograms: 'Our Programs',
+          fevziCakmakFellowship: 'Marshal Fevzi Çakmak Fellowship on Intelligence Studies',
+          fellowshipCohort: 'Fellowship Cohort',
+          fellowshipContent: 'Fellowship Content',
+          research: 'Research',
+          allPublications: 'All Publications',
+          grandStrategy: 'Grand Strategy',
+          strategicBriefings: 'Strategic Briefings',
+          others: 'Others',
+          contact: 'Contact'
+        },
+        hero: {
+          title: 'Society for Grand Strategy',
+          intro: 'The Society for Grand Strategy is an independent thought and research community dedicated to interdisciplinary studies in intelligence studies, security, and strategy. Bringing together individuals around shared intellectual interests, the Society fosters enduring bonds among its members and aims to contribute to the development of strategic thought in Türkiye.',
+          btnDiscover: 'Discover the Society',
+          btnResearch: 'Explore Our Research'
+        },
+        researchAreas: {
+          title: 'Our Research Areas',
+          exploreLink: 'Explore Research'
+        },
+        featuredFellowship: {
+          title: 'Marshal Fevzi Çakmak Fellowship on Intelligence Studies',
+          description: 'A 12-month interdisciplinary fellowship for a fixed cohort of ten participants, grounded strictly in open-source research and academic literature. Combining seminars, expert talks, reading groups, case analyses, and a closing symposium, the programme connects emerging researchers to an enduring scholarly and alumni network.',
+          status: 'Status: Applications Opening Soon',
+          cta: 'Explore the Fellowship'
+        },
+        latestResearch: {
+          title: 'Latest Research',
+          viewAll: 'View All Publications',
+          readArticle: 'Read Publication'
+        },
+        common: {
+          abstract: 'Abstract',
+          relatedPublications: 'Related Publications',
+          backToResearch: 'Back to Publications',
+          printPdf: 'Download / Print Brief (PDF)',
+          viewAllArrow: 'View all',
+          close: 'Close'
+        },
+        footer: {
+          description: 'An independent thought and research community dedicated to interdisciplinary studies in intelligence studies, security, and strategy.',
+          privacy: 'Privacy Policy',
+          terms: 'Terms of Use',
+          copyright: '© 2026 Society for Grand Strategy. All rights reserved.'
+        }
+      },
+      tr: {
+        institutionName: 'Grand Strategy Cemiyeti',
+        shortCode: 'GSC',
+        nav: {
+          aboutUs: 'Hakkımızda',
+          aboutSgs: 'Cemiyet Hakkında',
+          ourVision: 'Vizyonumuz',
+          ourMission: 'Misyonumuz',
+          foundingCharter: 'Kuruluş Beyannamesi',
+          codeOfConduct: 'Davranış Kuralları',
+          academicEthics: 'Akademik Etik İlkeleri',
+          founders: 'Kurucular',
+          academicBoard: 'Akademik Kurul',
+          ourPrograms: 'Programlarımız',
+          fevziCakmakFellowship: 'Mareşal Fevzi Çakmak İstihbarat Çalışmaları Fellowship Programı',
+          fellowshipCohort: 'Dönem Katılımcıları',
+          fellowshipContent: 'Fellowship İçerik',
+          research: 'Araştırmalar',
+          allPublications: 'Tüm Yayınlar',
+          grandStrategy: 'Grand Strategy',
+          strategicBriefings: 'Stratejik Değerlendirmeler',
+          others: 'Diğerleri',
+          contact: 'İletişim'
+        },
+        hero: {
+          title: 'Grand Strategy Cemiyeti',
+          intro: 'Grand Strategy Cemiyeti; istihbarat çalışmaları, güvenlik ve strateji alanlarında disiplinler arası çalışmalar yürütmeyi amaçlayan bağımsız bir düşünce ve araştırma topluluğudur. Ortak entelektüel ilgi alanları etrafında bir araya gelen bireyler arasında kalıcı bağlar kuran Cemiyet, Türkiye’de stratejik düşüncenin gelişimine katkıda bulunmayı amaçlamaktadır.',
+          btnDiscover: 'Cemiyeti Keşfedin',
+          btnResearch: 'Araştırmaları İnceleyin'
+        },
+        researchAreas: {
+          title: 'Araştırma Alanlarımız',
+          exploreLink: 'Araştırmaları İncele'
+        },
+        featuredFellowship: {
+          title: 'Mareşal Fevzi Çakmak İstihbarat Çalışmaları Fellowship Programı',
+          description: 'On kişilik sabit bir katılımcı grubuyla on iki ay boyunca yürütülen, tüm eğitim ve araştırma faaliyetlerini yalnızca kamuya açık kaynaklara ve akademik literatüre dayandıran disiplinler arası bir programdır. Seminerler, uzman konuşmaları, okuma grupları, vaka analizleri ve kapanış sempozyumu ile genç araştırmacıları kalıcı bir akademik ve mezun ağına dahil eder.',
+          status: 'Durum: Başvurular Yakında Açılıyor',
+          cta: 'Programı İnceleyin'
+        },
+        latestResearch: {
+          title: 'Son Araştırmalar',
+          viewAll: 'Tüm Yayınları Görüntüle',
+          readArticle: 'Yayını Oku'
+        },
+        common: {
+          abstract: 'Özet',
+          relatedPublications: 'İlgili Yayınlar',
+          backToResearch: 'Yayınlara Dön',
+          printPdf: 'Metni Yazdır / PDF Kaydet',
+          viewAllArrow: 'Tümünü görüntüle',
+          close: 'Kapat'
+        },
+        footer: {
+          description: 'İstihbarat çalışmaları, güvenlik ve strateji alanlarında disiplinler arası çalışmalar yürütmeyi amaçlayan bağımsız bir düşünce ve araştırma topluluğu.',
+          privacy: 'Gizlilik Politikası',
+          terms: 'Kullanım Koşulları',
+          copyright: '© 2026 Grand Strategy Cemiyeti. Tüm hakları saklıdır.'
+        }
+      }
+    };
+
+    const RESEARCH_AREAS = [
+      {
+        id: 'intelligence-studies',
+        route: 'research',
+        title: { en: 'Intelligence Studies', tr: 'İstihbarat Çalışmaları' },
+        description: {
+          en: 'Advancing scholarly inquiry into intelligence history, theories and methodology, analytical tradecraft, open-source research methods, and democratic oversight.',
+          tr: 'İstihbarat tarihi, teorileri ve metodolojisi, istihbarat analizi, açık kaynak araştırma yöntemleri ile istihbarat hukuku ve demokratik denetim alanlarında akademik çalışmaları derinleştirmek.'
+        }
+      },
+      {
+        id: 'grand-strategy',
+        route: 'research-grand-strategy',
+        title: { en: 'Grand Strategy and Strategy', tr: 'Grand Strategy ve Strateji' },
+        description: {
+          en: 'Drawing inspiration from Turkish military history, diplomatic heritage, and traditions of statecraft to examine how states align ends, ways, and means over time.',
+          tr: 'Türk askerî tarihinden, diplomasi birikiminden ve devlet geleneğinden ilham alarak devletlerin uzun vadeli amaç, yöntem ve araçlarını nasıl uyumlaştırdığını incelemek.'
+        }
+      },
+      {
+        id: 'international-security',
+        route: 'research-strategic-briefings',
+        title: { en: 'International Security', tr: 'Uluslararası Güvenlik' },
+        description: {
+          en: 'Examining regional stability, deterrence dynamics, defence institutions, intelligence cooperation, and strategic foresight across an evolving international order.',
+          tr: 'Değişen uluslararası düzende bölgesel istikrarı, caydırıcılık dinamiklerini, savunma kurumlarını, uluslararası istihbarat iş birliğini ve stratejik öngörüyü analiz etmek.'
+        }
+      },
+      {
+        id: 'geoeconomics',
+        route: 'research-strategic-briefings',
+        title: { en: 'Geoeconomics and Economic Intelligence', tr: 'Ekonomik İstihbarat ve Jeoekonomi' },
+        description: {
+          en: 'Analysing the intersection of economics, finance, strategic dependencies, trade corridors, and economic intelligence in contemporary statecraft.',
+          tr: 'Çağdaş devlet yönetiminde iktisat, finans, stratejik bağımlılıklar, ticaret koridorları ve ekonomik istihbaratın kesişim alanlarını incelemek.'
+        }
+      }
+    ];
+
+    const FOUNDERS_LIST = [
+      { name: 'Can Koçak', initials: 'CK', photo: './can-kocak.jpg', zoomClass: '' },
+      { name: 'Abdurrahman Bukel', initials: 'AB', photo: './abdurrahman-bukel.jpg', zoomClass: '' },
+      { name: 'Alp Cenk Arslan', initials: 'ACA', photo: './alp-cenk-arslan.jpg', zoomClass: '' }
+    ];
+
+    const ACADEMIC_BOARD_LIST = [
+      {
+        name: 'Alp Cenk Arslan',
+        initials: 'ACA',
+        photo: './alp-cenk-arslan.jpg',
+        institution: { en: 'National Police Academy', tr: 'Polis Akademisi' },
+        field: { en: 'Intelligence Studies and Security Policy', tr: 'İstihbarat Çalışmaları ve Güvenlik Politikaları' }
+      },
+      {
+        name: 'Prof. Dr. Kerem Aydın',
+        initials: 'KA',
+        photo: '',
+        institution: { en: 'National Defense University', tr: 'Millî Savunma Üniversitesi' },
+        field: { en: 'Military History and Grand Strategy', tr: 'Askerî Tarih ve Grand Strategy' }
+      },
+      {
+        name: 'Doç. Dr. Selin Karahan',
+        initials: 'SK',
+        photo: '',
+        institution: { en: 'National Police Academy', tr: 'Polis Akademisi' },
+        field: { en: 'Counter-Terrorism and Intelligence Analysis', tr: 'Terörle Mücadele ve İstihbarat Analizi' }
+      },
+      {
+        name: 'Prof. Dr. Hakan Yıldırım',
+        initials: 'HY',
+        photo: '',
+        institution: { en: 'Gendarmerie and Coast Guard Academy', tr: 'Jandarma ve Sahil Güvenlik Akademisi' },
+        field: { en: 'Internal Security and Strategic Studies', tr: 'İç Güvenlik ve Stratejik Araştırmalar' }
+      },
+      {
+        name: 'Büyükelçi (E) Murat Erdem',
+        initials: 'ME',
+        photo: '',
+        institution: { en: 'Retired Diplomat', tr: 'Emekli Büyükelçi' },
+        field: { en: 'Diplomatic History and Statecraft', tr: 'Diplomasi Tarihi ve Devlet Geleneği' }
+      }
+    ];
+
+    const CURRICULUM_MODULES = [
+      { num: 'I', title: { en: 'Introduction to Intelligence Studies', tr: 'İstihbarat Çalışmalarına Giriş' } },
+      { num: 'II', title: { en: 'Intelligence History', tr: 'İstihbarat Tarihi' } },
+      { num: 'III', title: { en: 'Intelligence Theories and Methodology', tr: 'İstihbarat Teorileri ve Metodolojisi' } },
+      { num: 'IV', title: { en: 'Intelligence Analysis', tr: 'İstihbarat Analizi' } },
+      { num: 'V', title: { en: 'Open-Source Research Methods', tr: 'Açık Kaynak Araştırma Yöntemleri' } },
+      { num: 'VI', title: { en: 'Intelligence and Foreign Policy', tr: 'İstihbarat ve Dış Politika' } },
+      { num: 'VII', title: { en: 'Economic Intelligence and Geoeconomics', tr: 'Ekonomik İstihbarat ve Jeoekonomi' } },
+      { num: 'VIII', title: { en: 'International Intelligence Cooperation', tr: 'Uluslararası İstihbarat İş Birliği' } },
+      { num: 'IX', title: { en: 'Intelligence Law, Ethics and Democratic Oversight', tr: 'İstihbarat Hukuku, Etik ve Demokratik Denetim' } },
+      { num: 'X', title: { en: 'Strategic Foresight and Scenario Analysis', tr: 'Stratejik Öngörü ve Senaryo Analizi' } }
+    ];
+
+    const FELLOWSHIP_DISCIPLINES = [
+      { en: 'International Relations and Political Science', tr: 'Uluslararası İlişkiler ve Siyaset Bilimi' },
+      { en: 'Law', tr: 'Hukuk' },
+      { en: 'Economics and Finance', tr: 'İktisat ve Finans' },
+      { en: 'History and Philosophy', tr: 'Tarih ve Felsefe' },
+      { en: 'Engineering', tr: 'Mühendislik' },
+      { en: 'Computer Science and Data Science', tr: 'Bilgisayar Bilimleri ve Veri Bilimi' },
+      { en: 'Mathematics and Natural Sciences', tr: 'Matematik ve Fen Bilimleri' },
+      { en: 'Psychology and Sociology', tr: 'Psikoloji ve Sosyoloji' }
+    ];
+
+    const COHORT_SEATS = [
+      { num: '01', university: { en: 'Ankara University', tr: 'Ankara Üniversitesi' }, department: { en: 'International Relations', tr: 'Uluslararası İlişkiler' } },
+      { num: '02', university: { en: 'Istanbul University', tr: 'İstanbul Üniversitesi' }, department: { en: 'Faculty of Law', tr: 'Hukuk Fakültesi' } },
+      { num: '03', university: { en: 'Bilkent University', tr: 'Bilkent Üniversitesi' }, department: { en: 'Economics', tr: 'İktisat' } },
+      { num: '04', university: { en: 'Boğaziçi University', tr: 'Boğaziçi Üniversitesi' }, department: { en: 'History', tr: 'Tarih' } },
+      { num: '05', university: { en: 'Middle East Technical University', tr: 'Orta Doğu Teknik Üniversitesi' }, department: { en: 'Computer Engineering', tr: 'Bilgisayar Mühendisliği' } },
+      { num: '06', university: { en: 'Galatasaray University', tr: 'Galatasaray Üniversitesi' }, department: { en: 'Political Science', tr: 'Siyaset Bilimi' } },
+      { num: '07', university: { en: 'Koç University', tr: 'Koç Üniversitesi' }, department: { en: 'Data Science', tr: 'Veri Bilimi' } },
+      { num: '08', university: { en: 'Hacettepe University', tr: 'Hacettepe Üniversitesi' }, department: { en: 'Philosophy', tr: 'Felsefe' } },
+      { num: '09', university: { en: 'Istanbul Technical University', tr: 'İstanbul Teknik Üniversitesi' }, department: { en: 'Mathematical Engineering', tr: 'Matematik Mühendisliği' } },
+      { num: '10', university: { en: 'TOBB University of Economics and Technology', tr: 'TOBB Ekonomi ve Teknoloji Üniversitesi' }, department: { en: 'Sociology', tr: 'Sosyoloji' } }
+    ];
+
+    const FELLOWSHIP_FAQS = [
+      {
+        q: { en: 'Who can apply for the fellowship?', tr: 'Fellowship Programına kimler başvurabilir?' },
+        a: {
+          en: 'The programme welcomes candidates from diverse academic disciplines—including international relations, political science, law, economics and finance, history, philosophy, engineering, computer and data science, mathematics, natural sciences, psychology, and sociology—who demonstrate strong intellectual curiosity and analytical discipline.',
+          tr: 'Program; uluslararası ilişkiler, siyaset bilimi, hukuk, iktisat ve finans, tarih, felsefe, mühendislik, bilgisayar ve veri bilimi, matematik, fen bilimleri, psikoloji ve sosyoloji başta olmak üzere farklı akademik disiplinlerden gelen, entelektüel merak ve analitik disiplin sergileyen adaylara açıktır.'
+        }
+      },
+      {
+        q: { en: 'How many participants are selected and how long is the programme?', tr: 'Programa kaç katılımcı kabul edilir ve süresi ne kadardır?' },
+        a: {
+          en: 'The fellowship is conducted with a fixed cohort of 10 participants over a 12-month period in order to preserve academic quality, individual mentorship, and close intellectual exchange.',
+          tr: 'Akademik niteliği, bireysel gelişimi ve grup içerisindeki etkileşimi en üst düzeyde tutmak amacıyla program 10 kişilik sabit bir katılımcı grubuyla 12 ay boyunca yürütülmektedir.'
+        }
+      },
+      {
+        q: { en: 'Are classified or restricted materials used in the programme?', tr: 'Program kapsamında gizli veya sınıflandırılmış kaynaklar kullanılıyor mu?' },
+        a: {
+          en: 'No. As a foundational principle of the Society, all seminars, case analyses, and research activities rely exclusively on publicly available open sources and established academic literature. No classified or restricted information is ever shared or discussed.',
+          tr: 'Hayır. Cemiyetimizin temel ilkesi gereği bütün eğitim, vaka analizi ve araştırma faaliyetleri yalnızca kamuya açık kaynaklara ve akademik literatüre dayandırılır; program kapsamında gizli veya sınıflandırılmış bilgi kesinlikle paylaşılmaz.'
+        }
+      },
+      {
+        q: { en: 'What does the selection process involve?', tr: 'Seçim süreci hangi aşamalardan oluşmaktadır?' },
+        a: {
+          en: 'Applications are evaluated through three core stages: review of the candidate’s Curriculum Vitae (CV), assessment of a Statement of Motivation, and an individual interview.',
+          tr: 'Başvuru ve değerlendirme süreci üç temel unsur üzerine kuruludur: Özgeçmiş (CV) incelemesi, motivasyon mektubu değerlendirmesi ve bireysel mülakat.'
+        }
+      },
+      {
+        q: { en: 'What happens upon completion of the fellowship?', tr: 'Program tamamlandığında katılımcıları nasıl bir süreç beklemektedir?' },
+        a: {
+          en: 'Fellows present their independent research at a closing symposium and join the Society’s permanent alumni network, enabling ongoing collaboration with future cohorts and joint research projects.',
+          tr: 'Katılımcılar hazırladıkları araştırmaları yıl sonu kapanış sempozyumunda sunar ve Grand Strategy Cemiyeti mezun ağına dahil olarak sonraki dönem katılımcılarıyla tecrübe aktarımı ve ortak araştırma projeleri yürütürler.'
+        }
+      }
+    ];
+
+
+    const READING_LIST = [
+      {
+        id: 'intelligence-intellectuals',
+        image: 'book-intelligence-intellectuals.jpg',
+        title: 'The Intelligence Intellectuals: Social Scientists and the Making of the CIA',
+        author: 'Peter C. Grace',
+        paragraphs: {
+          en: [
+            'Drawing on newly declassified archival records and personal papers, this study examines how prominent scholars such as William Langer, Sherman Kent, and Max Millikan introduced social-scientific methods into the early Central Intelligence Agency. It traces how civilian analysts sought to establish institutional legitimacy and analytical rigor in peacetime strategic intelligence during the formative years of the Cold War.',
+            'Dr. Peter C. Grace is a Lecturer in Politics and International Relations at the University of Otago in New Zealand and Co-Director of the Otago National Security School. His research focuses on intelligence history, national security institutions, and the intellectual foundations of strategic analysis.'
+          ],
+          tr: [
+            'Gizliliği yeni kaldırılmış arşiv belgelerine ve kişisel evraklara dayanan bu eser, William Langer, Sherman Kent ve Max Millikan gibi önde gelen akademisyenlerin kuruluş yıllarındaki CIA bünyesine sosyal bilim yöntemlerini nasıl taşıdığını incelemektedir. Soğuk Savaş’ın başlangıcında sivil analistlerin barış zamanı stratejik istihbaratında kurumsal meşruiyet ve analitik disiplin inşa etme süreçlerini ele alır.',
+            'Dr. Peter C. Grace, Yeni Zelanda’daki Otago Üniversitesi Siyaset ve Uluslararası İlişkiler Bölümü’nde öğretim üyesi ve Otago Ulusal Güvenlik Okulu Eş Direktörüdür. Araştırmaları istihbarat tarihi, ulusal güvenlik kurumları ve stratejik analizin entelektüel temelleri üzerine yoğunlaşmaktadır.'
+          ]
+        }
+      },
+      {
+        id: 'on-grand-strategy',
+        image: 'book-on-grand-strategy.jpg',
+        title: 'On Grand Strategy',
+        author: 'John Lewis Gaddis',
+        paragraphs: {
+          en: [
+            'Spanning over two millennia from Xerxes and Pericles to Abraham Lincoln, Franklin D. Roosevelt, and Isaiah Berlin, this work investigates the enduring tension between sweeping strategic ambition and limited practical means. Through historical case studies and literary reflection, it illuminates how leaders align long-term political ends with shifting realities.',
+            'John Lewis Gaddis is the Robert A. Lovett Professor of Military and Naval History at Yale University and co-founder of Yale’s Brady-Johnson Program in Grand Strategy. Widely regarded as the dean of Cold War historians, he received the Pulitzer Prize for Biography for his acclaimed life of George F. Kennan.'
+          ],
+          tr: [
+            'Kserkses ve Perikles’ten Abraham Lincoln, Franklin D. Roosevelt ve Isaiah Berlin’e uzanan iki bin yılı aşkın bir tarihsel çerçevede kaleme alınan bu eser, geniş kapsamlı stratejik hedefler ile sınırlı pratik imkânlar arasındaki temel gerilimi incelemektedir. Tarihsel vaka analizleri üzerinden liderlerin uzun vadeli siyasi amaçlarını değişen gerçekliklerle nasıl uyumlaştırdığını ortaya koyar.',
+            'John Lewis Gaddis, Yale Üniversitesi’nde Robert A. Lovett Askerî ve Deniz Tarihi Profesörü olup Yale Grand Strategy Programı’nın kurucuları arasındadır. Soğuk Savaş tarihçiliğinin önde gelen ismi kabul edilen Gaddis, George F. Kennan biyografisiyle Pulitzer Ödülü’ne layık görülmüştür.'
+          ]
+        }
+      },
+      {
+        id: 'grand-strategies-literature-statecraft',
+        image: 'book-grand-strategies.jpg',
+        title: 'Grand Strategies: Literature, Statecraft, and World Order',
+        author: 'Charles Hill',
+        paragraphs: {
+          en: [
+            'Synthesizing classical world literature—from Homer, Thucydides, and Virgil to Cervantes, Shakespeare, and modern diplomacy—this book demonstrates why literary imagination is indispensable to understanding international order and statecraft. It explores how enduring human narratives reveal patterns of ambition, legitimacy, and strategic judgment beyond technical policy manuals.',
+            'Charles Hill was a distinguished American career diplomat and longtime Diplomat-in-Residence and Lecturer in International Studies at Yale University, where he co-taught the Grand Strategy seminar. Over a decades-long Foreign Service career, he served in senior policy roles at the U.S. Department of State and the United Nations.'
+          ],
+          tr: [
+            'Homeros, Thukydides ve Vergilius’tan Cervantes, Shakespeare ve modern diplomasiye uzanan dünya edebiyatı klasiklerini bir araya getiren bu kitap, uluslararası düzeni ve devlet yönetimini kavramada edebî muhayyilenin vazgeçilmez rolünü ortaya koymaktadır. Kalıcı insanlık anlatılarının hırs, meşruiyet ve stratejik muhakeme kalıplarını nasıl aydınlattığını inceler.',
+            'Charles Hill, ABD Dışişleri Bakanlığı ve Birleşmiş Milletler bünyesinde üst düzey görevlerde bulunmuş kıdemli bir Amerikalı diplomat ve uzun yıllar Yale Üniversitesi’nde Grand Strategy seminerlerini yürüten akademisyendir.'
+          ]
+        }
+      },
+      {
+        id: 'turkiyenin-grand-stratejisi',
+        image: 'book-turkiyenin-grand-stratejisi.jpg',
+        title: 'Türkiye’nin Grand Stratejisi: Üç-Kimlikli Ülke, Çapraz Dış Politika ve Stratejik Özerklik',
+        author: 'Prof. Dr. Mehmet Özkan',
+        paragraphs: {
+          en: [
+            'Examining Turkish foreign and security policy through a grand-strategic framework, this volume conceptualizes Türkiye as a three-identity country operating across overlapping geopolitical regions. It analyzes how cross-cutting diplomacy and the pursuit of strategic autonomy shape Türkiye’s external relations in a multipolar international order.',
+            'Prof. Dr. Mehmet Özkan is a Turkish scholar of International Relations specializing in Turkish foreign policy, strategy, regional studies, and diplomacy. Having held academic and research positions at institutions including the National Defense University and the Turkish Cooperation and Coordination Agency (TİKA), he has published extensively on Türkiye’s global positioning.'
+          ],
+          tr: [
+            'Türk dış ve güvenlik politikasını Grand Strategy çerçevesinde ele alan bu eser, Türkiye’yi kesişen jeopolitik havzalarda hareket eden üç kimlikli bir ülke olarak kavramsallaştırmaktadır. Çok kutuplu uluslararası düzende çapraz dış politika anlayışının ve stratejik özerklik arayışının Türkiye’nin dış ilişkilerini nasıl şekillendirdiğini analiz eder.',
+            'Prof. Dr. Mehmet Özkan; Türk dış politikası, strateji, bölge çalışmaları ve diplomasi alanlarında uzmanlaşmış bir Uluslararası İlişkiler akademisyenidir. Millî Savunma Üniversitesi başta olmak üzere çeşitli akademik ve kamusal kurumlarda görev yapan Özkan’ın Türkiye’nin küresel konumlanışı üzerine çok sayıda çalışması bulunmaktadır.'
+          ]
+        }
+      },
+      {
+        id: 'the-prince',
+        image: 'book-the-prince.jpg',
+        title: 'The Prince',
+        author: 'Niccolò Machiavelli',
+        paragraphs: {
+          en: [
+            'Written in 1513 amid the turbulent politics of Renaissance Italy, this foundational treatise of modern political realism examines how rulers acquire, consolidate, and preserve political authority. Stripping statecraft of idealized moralizing, it analyzes fortune, virtù, military preparedness, and the hard choices inherent in political survival.',
+            'Niccolò Machiavelli (1469–1527) was a Florentine diplomat, historian, and political philosopher who served as Secretary to the Second Chancery of the Republic of Florence. Drawing on extensive diplomatic missions across European courts, he authored classic works on politics, war, and republican governance.'
+          ],
+          tr: [
+            'Rönesans İtalyası’nın çalkantılı siyasi ortamında 1513 yılında kaleme alınan ve modern siyasal realizmin kurucu metinlerinden sayılan bu eser, yöneticilerin siyasi iktidarı nasıl elde ettiğini, pekiştirdiğini ve koruduğunu incelemektedir. Devlet yönetimini idealize edilmiş ahlaki kabullerden arındırarak talih (fortuna), erdem/maharet (virtù), askerî hazırlık ve siyasi bekaya dair zorlu tercihleri analiz eder.',
+            'Niccolò Machiavelli (1469–1527), Floransa Cumhuriyeti’nde İkinci Şansölyelik Sekreteri olarak görev yapmış Floransalı diplomat, tarihçi ve siyaset filozofudur. Avrupa saraylarındaki diplomatik görevlerinden edindiği tecrübelerle siyaset, savaş sanatı ve cumhuriyetçi yönetim üzerine klasik eserler kaleme almıştır.'
+          ]
+        }
+      },
+      {
+        id: 'stratejistler',
+        image: 'book-stratejistler.jpg',
+        title: 'Stratejistler',
+        author: 'Phillips Payson O’Brien',
+        paragraphs: {
+          en: [
+            'Re-examining the Second World War through the leadership of Winston Churchill, Franklin D. Roosevelt, Joseph Stalin, Adolf Hitler, and Benito Mussolini, this study investigates how wartime leaders formulated and adjusted grand strategy under immense material and political pressure. It highlights the decisive interplay between industrial production, alliance politics, and strategic command.',
+            'Phillips Payson O’Brien is Professor of Strategic Studies at the University of St Andrews in Scotland. A leading historian of twentieth-century warfare and air-sea power, he is the author of major works on the Allied victory in World War II and contemporary strategic affairs.'
+          ],
+          tr: [
+            'İkinci Dünya Savaşı’nı Winston Churchill, Franklin D. Roosevelt, Joseph Stalin, Adolf Hitler ve Benito Mussolini’nin liderlik pratikleri üzerinden yeniden inceleyen bu çalışma, savaş dönemi liderlerinin ağır maddi ve siyasi baskılar altında Grand Strategy’yi nasıl kurguladıklarını ve uyarladıklarını araştırmaktadır. Sınai üretim kapasitesi, ittifak siyaseti ve stratejik komuta arasındaki belirleyici etkileşimi ortaya koyar.',
+            'Phillips Payson O’Brien, İskoçya’daki St Andrews Üniversitesi’nde Stratejik Çalışmalar Profesörüdür. Yirminci yüzyıl savaş tarihi ve deniz-hava gücü üzerine önde gelen bir tarihçi olan O’Brien, İkinci Dünya Savaşı’nda Müttefik zaferi ve çağdaş stratejik meseleler üzerine önemli eserlerin yazarıdır.'
+          ]
+        }
+      },
+      {
+        id: 'askeri-strateji',
+        image: 'book-askeri-strateji.jpg',
+        title: 'Askerî Strateji',
+        author: 'Hakkı Bahadır Öztürk',
+        paragraphs: {
+          en: [
+            'Offering a systematic conceptual and theoretical examination of military strategy, this work explores the evolution of strategic thought from classical theorists to modern operational doctrines. It clarifies the relationship between grand strategy, military strategy, operations, and tactics within contemporary security studies.',
+            'Hakkı Bahadır Öztürk is a Turkish academic specializing in international relations, security studies, and strategic thought. His scholarship focuses on military theory, strategic culture, and the conceptual foundations of defense and security policy.'
+          ],
+          tr: [
+            'Askerî strateji kavramını sistematik ve teorik bir çerçevede ele alan bu eser, klasik strateji düşünürlerinden modern harekât doktrinlerine kadar stratejik düşüncenin gelişimini incelemektedir. Çağdaş güvenlik çalışmaları bağlamında Grand Strategy, askerî strateji, harekât ve taktik düzeyleri arasındaki ilişkiyi açıklığa kavuşturur.',
+            'Hakkı Bahadır Öztürk; uluslararası ilişkiler, güvenlik çalışmaları ve stratejik düşünce alanlarında çalışmalar yürüten bir Türk akademisyendir. Araştırmaları askerî teori, stratejik kültür ve savunma politikalarının kavramsal temelleri üzerine yoğunlaşmaktadır.'
+          ]
+        }
+      },
+      {
+        id: 'book-of-five-rings',
+        image: 'book-of-five-rings.jpg',
+        title: 'The Book of Five Rings',
+        author: 'Miyamoto Musashi',
+        paragraphs: {
+          en: [
+            'Composed around 1645 across five chapters—Earth, Water, Fire, Wind, and Void—this classic treatise distills principles of swordsmanship, timing, perception, and psychological composure into a universal philosophy of conflict and strategy. Beyond martial technique, it emphasizes adaptability, situational awareness, and mastery of rhythm in competitive encounters.',
+            'Miyamoto Musashi (c. 1584–1645) was an undefeated Japanese swordsman, strategist, writer, and artist of the early Edo period. Renowned for his dual-blade Niten Ichi-ryū style and more than sixty victorious duels, he retreated in his final years to codify his strategic insights.'
+          ],
+          tr: [
+            '1645 yılı civarında Toprak, Su, Ateş, Rüzgâr ve Boşluk olmak üzere beş bölüm hâlinde kaleme alınan bu klasik eser; kılıç ustalığı, zamanlama, algı ve psikolojik sükûnet ilkelerini çatışma ve stratejiye dair evrensel bir felsefeye dönüştürmektedir. Teknik becerilerin ötesinde uyum kabiliyetini, durumsal farkındalığı ve rekabet ortamında ritim hâkimiyetini vurgular.',
+            'Miyamoto Musashi (y. 1584–1645), erken Edo döneminin yenilgisiz Japon kılıç ustası, stratejisti, yazarı ve sanatçısıdır. Çift kılıç tekniğine dayalı Niten Ichi-ryū üslubu ve altmıştan fazla düellodan zaferle ayrılmasıyla tanınan Musashi, hayatının son yıllarında stratejik birikimini bu eserde sistemleştirmiştir.'
+          ]
+        }
+      },
+      {
+        id: 'petrol',
+        image: 'book-petrol.jpg',
+        title: 'Petrol: Para ve Güç Çatışmasının Epik Öyküsü (The Prize)',
+        author: 'Daniel Yergin',
+        paragraphs: {
+          en: [
+            'Tracing the history of the global oil industry from the mid-nineteenth century through the Cold War and Gulf crises, this landmark narrative reveals how petroleum transformed modern industrial society, warfare, and international geopolitics. It illuminates the fierce struggles among states, corporations, and empires for control over the world’s most strategic energy resource.',
+            'Daniel Yergin is an American author, economic historian, and leading authority on energy, international politics, and economics. Vice Chairman of S&P Global, he won the Pulitzer Prize for General Nonfiction for The Prize and has advised policymakers worldwide on energy security.'
+          ],
+          tr: [
+            'Küresel petrol endüstrisinin 19. yüzyıl ortalarından Soğuk Savaş’a ve Körfez krizlerine uzanan tarihini anlatan bu başyapıt, petrolün modern sanayi toplumunu, savaşları ve uluslararası jeopolitiği nasıl dönüştürdüğünü ortaya koymaktadır. Devletler, şirketler ve imparatorluklar arasında dünyanın en stratejik enerji kaynağı üzerindeki hâkimiyet mücadelesini kapsamlı biçimde inceler.',
+            'Daniel Yergin; enerji, uluslararası siyaset ve ekonomi alanlarında dünyanın önde gelen otoritelerinden biri olan Amerikalı yazar ve iktisat tarihçisidir. S&P Global Başkan Yardımcısı olan Yergin, Petrol (The Prize) adlı eseriyle Pulitzer Ödülü kazanmış ve enerji güvenliği konusunda küresel ölçekte danışmanlık yapmıştır.'
+          ]
+        }
+      }
+    ];
+
+    const PUBLICATIONS = [
+          {
+                "id": "france-political-analysis-report-2027",
+                "category": "strategic-briefing-reports",
+                "categoryLabel": {
+                      "en": "Strategic Briefings",
+                      "tr": "Stratejik Değerlendirmeler"
+                },
+                "type": {
+                      "en": "STRATEGIC BRIEFING",
+                      "tr": "STRATEJİK DEĞERLENDİRME"
+                },
+                "date": {
+                      "en": "SEP 3, 2026",
+                      "tr": "3 EYLÜL 2026"
+                },
+                "writer": "CAN KOÇAK",
+                "title": {
+                      "en": "France Political Analysis Report: Political System and 2027 Election Forecasts (September 2026)",
+                      "tr": "Fransa Siyasi Analiz Raporu: Siyasi Sistem ve 2027 Seçim Öngörüleri (Eylül 2026)"
+                },
+                "subtitle": {
+                      "en": "An assessment of France’s institutional instability, current political landscape, recent electoral trends, macroeconomic constraints, external security environment, and key drivers ahead of the 2027 presidential election.",
+                      "tr": "2027 cumhurbaşkanlığı seçimleri öncesinde Fransa’nın kurumsal istikrarsızlığı, güncel siyasi durumu, son seçim eğilimleri, makroekonomik koşulları, dış güvenlik ortamı ve temel itici faktörlerine ilişkin değerlendirme."
+                },
+                "image": "article-elysee-palace.jpg",
+                "imageCaption": {
+                      "en": "Élysée Palace, Official Website of the Presidency of the French Republic",
+                      "tr": "Elysée Sarayı, Fransa Cumhurbaşkanlığı internet sitesi"
+                },
+                "body": {
+                      "tr": [
+                            "### Yönetici Özeti",
+                            "Fransa, 1958'de Beşinci Cumhuriyet'in kuruluşundan bu yana en ciddi kurumsal istikrarsızlık dönemlerinden biriyle karşı karşıyadır. Cumhurbaşkanı Emmanuel Macron'un Haziran 2024'te Ulusal Meclis'i feshederek erken seçime gitme kararı, üç bloğa bölünmüş ve hiçbir çoğunluğun bulunmadığı bir parlamento yapısı ortaya çıkarmış, bunun sonucunda ülke iki yıldan kısa sürede beş başbakan değiştirmiştir.[fn:1] Bu özet, raporun temel bulgularını, güncel güç dengelerini ve 2027 seçim öngörülerini sunar.",
+                            "#### Mevcut görünüm",
+                            "Fransa, 2027 cumhurbaşkanlığı seçimine tarihinin en kırılgan iç siyasi ve en gergin dış ortamlarından birinde girmektedir. Emmanuel Macron anayasal sınır nedeniyle yeniden aday olamamakta, 2024'te verdiği Meclis'i fesih kararının yarattığı üç bloklu, çoğunluksuz Meclis yapısı sürmektedir. Başbakan Sébastien Lecornu hükümeti azınlık konumundadır ve 49.3 maddesi ve art arda atlatılan gensoru önergeleriyle ayakta kalmaktadır (en son 6 Temmuz 2026'da 132 oyla reddedilen iklim temalı gensoru).[fn:2]",
+                            "Ekonomik zemin bozulmaya devam etmektedir. 2025 kamu açığı GSYH'nin %5,1'i,[fn:3] kamu borcu 3,5 trilyon avro (GSYH'nin %117,5'i) eşiğinin üzerinde,[fn:4] 2026 faiz yükü yaklaşık 77 milyar avro düzeyindedir.[fn:5] S&P ve Fitch, Fransa'yı 2025 sonbaharında A+ seviyesine indirmiştir.[fn:6] Fitch, 28 Ağustos 2026'da A+ notunu durağan görünümle teyit etmiş; ancak yüksek borç, siyasi belirsizliğin mali konsolidasyonu güçleştirmesi ve düşük büyüme potansiyeli konusunda uyarıda bulunmuştur. Şubat-Haziran 2026 İran savaşı ve Hürmüz Boğazı krizi, enerji fiyatlarını yükselterek büyümeyi zayıflatmış (2026 büyüme beklentisi %0,8) ve bütçe hazırlığını ağırlaştırmıştır.[fn:7] 17 Haziran mutabakatı çökmüş, ABD deniz ablukası sürmektedir. Brent ham petrol Eylül 2026 başında yeniden 95 dolar bandına yükselmiştir.",
+                            "#### Belirleyici kırılma",
+                            "7 Temmuz 2026'da Paris İstinaf Mahkemesi, Marine Le Pen (RN)'in Avrupa Parlamentosu asistanları davasındaki mahkûmiyetini onamış ancak seçilme yasağını fiilen infaz edilmiş 15 aya indirerek adaylığının önünü açmıştır.[fn:8] Le Pen aynı akşam dördüncü kez adaylığını ilan etmiş, bir önceki seçimde cumhurbaşkanı adayı gösterilen Jordan Bardella \"başbakan adayı\" konumuna çekilmiştir. Temmuz 2026 anketlerinde Le Pen ilk turda %34-35,5 ile açık ara öndedir ve ikinci tur eşleşmelerini kazanmaktadır.[fn:9]",
+                            "Le Pen, 7 Temmuz akşamı istinaf kararını temyiz ettiğini de açıklamıştır. Temyiz başvurusu cezanın infazını askıya aldığından, Le Pen kampanyasını elektronik kelepçe olmaksızın yürütecektir. Yargıtay, dosyayı birinci turdan (18 Nisan 2027) önce, muhtemelen 2027 Nisan başına kadar karara bağlayabileceğini duyurmuştur.",
+                            "#### En Olası Senaryo",
+                            "RN adayının ikinci tura kalması bugün itibarıyla baz senaryodur (~%85 olasılık). Asıl belirsizlik, ikinci turda RN adayının karşısına hangi adayın çıkacağı ve Fransa'da aşırı sağı iktidardan uzak tutmak amacıyla farklı siyasi partilerin seçmenlerinin tek aday etrafında birleşmesini ifade eden \"Cumhuriyetçi Cephe\" (Front républicain) refleksinin dördüncü kez etkili olup olmayacağıdır.",
+                            "Cumhurbaşkanı Emmanuel Macron'un siyasi çizgisini temsil eden merkez blok, Temmuz-Ağustos 2026'da hızlı bir tekleşme sürecine girmiştir. LR'nin Meclis grubu başkanı Laurent Wauquiez 1 Temmuz'da Bruno Retailleau'yu adaylıktan çekilmeye çağırarak Eski Başbakan Édouard Philippe'i desteklemiştir. Adalet Bakanı Gérald Darmanin 17 Ağustos'ta adaylıktan vazgeçip Philippe'in arkasında saf tutmuştur. Philippe, Le Havre'daki \"Cité Numérique\" projesine ilişkin yürütülen adli soruşturma nedeniyle siyasi açıdan yıpranırken,[fn:10] yine eski Başbakan Gabriel Attal, merkez seçmeni tek çatı altında toplamakta zorlanmaktadır.",
+                            "Mevcut göstergeler, 1965 yılında[fn:11] Fransa'da cumhurbaşkanının doğrudan halk tarafından seçilmeye başlanmasından bu yana ilk kez, aşırı sağın cumhurbaşkanlığı seçimlerini kazanma olasılığının seçimi kaybetme olasılığıyla kabaca eşitlendiği bir tabloya işaret etmektedir. Ağustos 2026 verileri bu dengeyi RN lehine kaydırmıştır: Elabe'nin 26-28 Ağustos araştırmasında Le Pen, test edilen bütün ikinci tur eşleşmelerini kazanmaktadır (Philippe karşısında 52,5-47,5; Attal ve Glucksmann karşısında 57-43; Mélenchon karşısında 69,5-30,5). Bu rapor, RN zaferini tekil olarak en olası sonuç (~%45), herhangi bir RN dışı adayın kazanmasını ise toplamda hâlâ hafifçe daha olası (~%55) olarak nitelemektedir.",
+                            "#### En büyük belirsizlikler",
+                            {
+                                  "type": "list",
+                                  "ordered": true,
+                                  "items": [
+                                        "Yargıtay'ın Le Pen dosyasındaki kararının içeriği ve kampanya takvimindeki yeri,",
+                                        "Merkez ve merkez sağın Philippe etrafındaki tekleşmesinin tamamlanıp tamamlanmayacağı (Attal ve Retailleau'nun kararları),",
+                                        "9-17 Ekim 2026 sosyal demokrat ön seçiminin sonucu ve Glucksmann-Mélenchon rekabetinin solu konsolide mi yoksa daha da mı bölerek sonuçlanacağı,",
+                                        "30 Eylül'de sunulacak 2027 bütçesi üzerinden hükümetin düşmesi ve erken genel seçim riski,",
+                                        "Hürmüz Boğazı krizinin seyri, petrol fiyatları ve satın alma gücü şoku,",
+                                        "29 Eylül genel grev günüyle başlayan sosyal hareketliliğin ölçeği,",
+                                        "Rusya bağlantılı dezenformasyon operasyonlarının ölçeği."
+                                  ]
+                            },
+                            "### Fransa'nın Güncel Siyasi Durumu (Eylül 2026)",
+                            "**Cumhurbaşkanı**",
+                            "Emmanuel Macron, ikinci ve son döneminin ikinci yarısındadır. 2027'de yeniden aday olamayacağı için fiilî bir \"görev süresi dolan lider\" konumuna sürüklenmiştir. Halk onayı, tarihsel düşük seviyelerden kısmen toparlanmış olsa da Meclis'teki çoğunluk kaybı sonrasında gücünü ağırlıkla savunma ve dış politikaya (domaine réservé) kaydırmıştır.",
+                            "**Başbakan ve hükümet**",
+                            "Sébastien Lecornu (Renaissance), iki yılda iş başına gelen beşinci başbakandır. Hükümeti, çoğunluğu olmayan kırılgan bir kabinedir. Ekim 2025'te 2023 emeklilik reformunu 2027'ye kadar askıya alarak (emeklilik yaşını 64 yerine 62 yıl 9 ayda dondurarak) Sosyalistlerin desteğini/çekimserliğini sağlamış ve böylece gensorudan kurtulmuştur.[fn:17]",
+                            "Lecornu, 29 Ağustos 2026'da 2027 cumhurbaşkanlığı seçimine aday olmayacağını teyit etmiş ve önceliğini bütçeye verdiğini açıklamıştır. 30 Eylül'de sunulacak 2027 bütçesini, vergi artışı içermeyen ve iktidar değişikliği hâlinde geri alınabilir tedbirlerden oluşan bir \"geçiş bütçesi\" olarak tanımlamaktadır. Parlamenterlere gönderdiği 22 Ağustos tarihli mektupta, bütçeyi seçim sonrasına bırakmanın \"düzensizliği seçmek\" anlamına geleceğini savunmuştur.",
+                            "**Parlamento**",
+                            "Ulusal Meclis üçe bölünmüştür ve hiçbir blok, salt çoğunluk olan 289'a ulaşamamaktadır.[fn:18] RN, tek parti olarak Meclis'in en büyük grubudur. Sol en büyük bloktur ama dağınıktır. Merkez ise iktidarda fakat azınlıktadır. Hükümet; fiilen merkez ile LR'nin gevşek bir \"ortak zemin\" (socle commun) pazarlığına ve PS'nin dosya bazlı desteğine/çekimserliğine dayanmaktadır.",
+                            "**Muhalefet ve kamuoyu**",
+                            "RN kendisini bir \"iktidar alternatifi\" olarak konumlandırırken LFI sürekli gensoru baskısı uygulamaktadır. LR ise hem hükümete katkı verip hem muhalefet dilini koruyan bir çizgi izlemektedir. Kamuoyunda baskın duygu \"istikrarsızlık yorgunluğu\"dur. Temmuz 2025'ten itibaren anayasal olarak yeni bir fesih mümkün hâle geldiğinden, erken seçim ihtimali sürekli bir Demokles kılıcı olarak masadadır. Bu belirsizlik, 2026 bütçesinin geçmesiyle kısmen yatışsa da yapısal olarak çözülmemiştir.",
+                            "### Son Seçimlerin Analizi",
+                            "#### Cumhurbaşkanlığı Seçimleri (2017, 2022)",
+                            {
+                                  "type": "table",
+                                  "caption": "Tablo 6: 2017 ve 2022 Fransa Cumhurbaşkanlığı Seçimleri Sonuçları",
+                                  "headers": [
+                                        "Seçim",
+                                        "1. Tur (Önde Gelenler)",
+                                        "2. Tur Sonucu"
+                                  ],
+                                  "rows": [
+                                        [
+                                              "2017",
+                                              "Macron %24,0; Le Pen %21,3; Fillon %20,0; Mélenchon %19,6",
+                                              "Macron %66,1; Le Pen %33,9"
+                                        ],
+                                        [
+                                              "2022",
+                                              "Macron %27,9; Le Pen %23,2; Mélenchon %22,0; Zemmour %7,1",
+                                              "Macron %58,6; Le Pen %41,5"
+                                        ]
+                                  ],
+                                  "source": "Kaynak: Ministère de l'Intérieur resmî sonuçları (https://www.archives-resultats-elections.interieur.gouv.fr)"
+                            },
+                            "İki seçim arasındaki önemli değişim, Le Pen'in ikinci turda %33,9'dan %41,5'e tırmanması, yani aşırı sağ tavanının 8 puan birden yükselmesidir.[fn:19] Macron 2022'de kazanmıştır. Ancak zaferi bir \"onay\" değil, aşırı sağa karşı cumhuriyetçi cephe (Front républicain) refleksiyle yapılmış bir \"engelleme\" idi. 2027'de Macron sahnede olmayacağı için bu engelleme mekanizmasının yeniden kurulup kurulamayacağı belirsizdir.",
+                            "#### Parlamento Seçimleri (2022, 2024)",
+                            {
+                                  "type": "table",
+                                  "caption": "Tablo 7: 2022 ve 2024 Fransa Genel Seçimleri Sonuçları",
+                                  "headers": [
+                                        "Seçim",
+                                        "Sandalye Dağılımı (577 Üzerinden)",
+                                        "Sonuç"
+                                  ],
+                                  "rows": [
+                                        [
+                                              "2022",
+                                              "Ensemble 245; NUPES 137; RN 89; LR 61",
+                                              "Macron mutlak çoğunluğu yitirdi"
+                                        ],
+                                        [
+                                              "2024 (erken)",
+                                              "Sol/NFP 182; Ensemble 168; RN ve müttefikleri 143; LR 45",
+                                              "Üçlü kutuplaşma ve yönetilemezlik"
+                                        ]
+                                  ],
+                                  "source": "Kaynak: Ministère de l'Intérieur resmî sonuçları: \"Législatives 2022\" ve \"Législatives 2024\" (https://www.archives-resultats-elections.interieur.gouv.fr)."
+                            },
+                            "2024 erken seçimi Fransız parti sisteminin üçe bölünmesini (tripartition) kesinleştirmiştir. RN tek başına 89'dan 125'e (müttefikleriyle 143'e) sıçramış, merkez erimiş, sol cephe (NFP) en çok sandalyeyi almasına rağmen iç bölünme nedeniyle yönetememiştir. Bu sonuç, V. Cumhuriyet'in geleneksel çoğunluk üretme kapasitesindeki zayıflamayı ortaya koymuştur.",
+                            "#### Yerel Seçimler (2020 Belediye, 2021 Bölgesel, 2026 Belediye)",
+                            "2020 belediye seçimleri bir \"yeşil dalga\" getirmiştir: Yeşiller; Lyon, Bordeaux ve Strasbourg'u kazanmış, PS Paris'i korumuştur. 2021 bölgesel seçimlerinde mevcut LR ve PS başkanları konumlarını korurken RN tek bir bölgeyi dahi alamamıştır.[fn:20] Mart 2026 belediye seçimleri ise tabloyu 2027 öncesi yeniden çizmiştir.",
+                            {
+                                  "type": "table",
+                                  "caption": "Tablo 8: Mart 2026 Belediye Seçimlerinin Temel Bulguları (15 ve 22 Mart 2026)",
+                                  "headers": [
+                                        "Sonuç Ekseni",
+                                        "Bulgu (15 ve 22 Mart 2026)"
+                                  ],
+                                  "rows": [
+                                        [
+                                              "Büyük şehirler",
+                                              "Paris (Grégoire/PS, %53,1), Marsilya (Payan, %54,6), Lyon (Doucet/Yeşil, %53,1)"
+                                        ],
+                                        [
+                                              "Aşırı sağ",
+                                              "RN büyük şehir alamadı ama orta ölçekli kentlerde tarihî ilerleme (Carcassonne, Agde, Liévin, Saint-Avold, Tarascon)"
+                                        ],
+                                        [
+                                              "Sağ",
+                                              "Ciotti (UDR, RN müttefiki) Nice'i kazandı"
+                                        ],
+                                        [
+                                              "Radikal sol",
+                                              "Kazanımlar sembolik kaldı (Roubaix, Saint-Denis, Montreuil)"
+                                        ]
+                                  ],
+                                  "source": "Kaynak: Ministère de l'Intérieur, \"Municipales 2026\" resmî sonuçları (https://www.resultats-elections.interieur.gouv.fr/municipales2026/; https://www.interieur.gouv.fr/municipales2026-premier-tour); seçim gecesi derlemeleri: franceinfo ve Public Sénat, 22 Mart 2026."
+                            },
+                            "RN'nin taban genişlemesi mevcuttur ama metropol kentlerde hâlâ sınırlanmaktadır. Aşırı sağ, kurumsal yönetim deneyimi ve yerel ittifaklarla bu tavanı aşmaya çalışmaktadır. Sol ise büyük şehirlerde güçlü olmakla birlikte ulusal ölçekte bölünmüştür.",
+                            "#### Avrupa Parlamentosu Seçimlerinde Fransa",
+                            {
+                                  "type": "table",
+                                  "caption": "Tablo 9: Avrupa Parlamentosu Seçimlerinde Fransa (2019 ve 2024)",
+                                  "headers": [
+                                        "Seçim",
+                                        "RN",
+                                        "Macron Listesi",
+                                        "Diğer",
+                                        "Katılım"
+                                  ],
+                                  "rows": [
+                                        [
+                                              "2019",
+                                              "%23,3 (1.)",
+                                              "LREM %22,4 (2.)",
+                                              "EELV %13,5",
+                                              "~%50,1"
+                                        ],
+                                        [
+                                              "2024",
+                                              "%31,4 - 30 koltuk (1.)",
+                                              "Renaissance %14,6 (2.)",
+                                              "PS-Place Publique %13,8",
+                                              "~%51,5"
+                                        ]
+                                  ],
+                                  "source": "Kaynak: Avrupa Parlamentosu resmî sonuçları (https://results.elections.europa.eu) ve Ministère de l'Intérieur (https://www.archives-resultats-elections.interieur.gouv.fr)."
+                            },
+                            "Avrupa seçimleri, Fransa'da geleneksel olarak bir \"ceza oyu\" olmuştur. RN'nin en güçlü olduğu zemindir. 2024'te RN, Macron'un listesinin iki katından fazla oy alarak %31,4'e ulaşmış, bu sonuç, doğrudan Macron'un Meclis'i feshetme kararını tetiklemiştir.[fn:21] Bu, bir Avrupa seçiminin ulusal siyaseti tarihte nadiren görüldüğü kadar doğrudan sarstığı bir andır. Fransız kamuoyunun Avrupa algısı çift kutupludur: Kentli/eğitimli kesim ile seçkinler AB'yi bir egemenlik çarpanı olarak görürken periferi ve işçi sınıfı onu egemenlik kaybı ve rekabet baskısıyla özdeşleştirir. RN'nin söylemi artık \"Frexit\"ten \"AB'yi içeriden değiştirmek\"e kaymıştır. Bu, Türkiye açısından önemlidir. Zira müstakbel bir RN iktidarının AB politikalarını (genişleme, göç, ortak savunma) içeriden etkileme kapasitesi artmaktadır.",
+                            "### Partiler ve İttifaklar",
+                            "**Aşırı sağ (Rassemblement National)**",
+                            "Parti; Marine Le Pen'i cumhurbaşkanı adayı, Jordan Bardella'yı ise seçim kazanılması hâlinde başbakan adayı olarak öne çıkarmaktadır. Mart 2026 yerel seçimlerinde RN, 60'tan fazla belediyede birinci olmuş ve güçlü olduğu bölgeleri korumuştur.[fn:22] Buna karşın Marsilya ve Toulon gibi büyük şehirlerde beklenen başarıyı elde edememiştir. RN ile ittifak yapan Éric Ciotti'nin liderliğindeki Union des Droites pour la République (UDR), Nice Belediye Başkanlığı'nı kazanmıştır. Bardella'nın, Ekim 2026'daki parti kongresinde yeniden genel başkan seçilmesi beklenmektedir. Parti içinde, Marine Le Pen'in dördüncü kez aday olmasının seçmenlerde yorgunluk yaratabileceğine ve Bardella çevresinde memnuniyetsizlik bulunduğuna ilişkin değerlendirmeler yapılmaktadır.",
+                            "**Merkez blok (Renaissance, Horizons, MoDem)**",
+                            "Cumhurbaşkanı Emmanuel Macron'un siyasi çizgisini temsil eden merkez blokta, eski Başbakan Édouard Philippe ile eski Başbakan Gabriel Attal cumhurbaşkanlığı adaylığı için rekabet etmektedir. Philippe, Le Havre Belediye Başkanlığı'na yeniden seçilmiş olsa da hakkında yürütülen adli soruşturma siyasi desteğini zayıflatmıştır.[fn:23] Yine de Temmuz-Ağustos 2026'da denge belirgin biçimde Philippe lehine dönmüştür. LR'nin Meclis grubu başkanı Laurent Wauquiez 1 Temmuz'da Philippe'i desteklediğini açıklamış ve kendi parti başkanını çekilmeye davet etmiş, Adalet Bakanı Gérald Darmanin 17 Ağustos'ta adaylıktan vazgeçerek Philippe'i desteklediğini duyurmuş, Avrupa'dan sorumlu Bakan Benjamin Haddad da aynı yönde tavır almıştır. Philippe ile Attal arasında adaylığı tek isimde birleştirecek bir \"süreç\" tartışılmakla birlikte henüz sonuçlanmamıştır. Eski Ekonomi Bakanı Bruno Le Maire, kararını Ekim 2026'da açıklayacağını belirtmiş ve 23 Ağustos'ta altmış sayfalık bir manifesto yayımlamıştır.",
+                            "**Merkez sağ (Les Républicains, LR)**",
+                            "Partinin adayı, Mayıs 2025'ten bu yana LR genel başkanlığını yürüten ve 2024-2025 döneminde İçişleri Bakanlığı yapmış olan Bruno Retailleau'dur.[fn:24] Ön seçim yapılmaması kararı sonrasında David Lisnard partiden ayrılmış, Xavier Bertrand ise bağımsız şekilde adaylık hazırlıklarını sürdürmektedir. Kamuoyu araştırmaları, LR seçmenlerinin bir bölümünün RN'ye yöneldiğini göstermektedir. Retailleau'nun konumu parti içinden de sarsılmaktadır. Ağustos 2026 anketlerinde Retailleau, Philippe'in yarıştığı senaryolarda %6-7'ye gerilemekte ve LR seçmeninin yalnızca beşte birini tutabilmektedir.",
+                            "**Sol**",
+                            "La France Insoumise (LFI) lideri Jean-Luc Mélenchon, Mayıs 2026'da dördüncü kez cumhurbaşkanlığına aday olacağını açıklamıştır. Parti Socialiste (PS) adayını ön seçimle belirleme kararı almış; Olivier Faure, François Hollande, Ségolène Royal, Boris Vallaud ve Philippe Brun adaylık sürecine katılmıştır.[fn:25] Belirleyici gelişme, Place Publique lideri Raphaël Glucksmann'ın 23 Ağustos 2026 akşamı TF1'de adaylığını ilan etmesi ve doğrudan birinci tura gitmek yerine PS, Place Publique ve Gauche républicaine et socialiste'in birlikte düzenlediği kapalı \"sosyal demokrat ön seçimi\"ne katılacağını duyurmasıdır. Ön seçimin birinci turu 9-10, ikinci turu 16-17 Ekim 2026'da yapılacaktır. Yeşiller (Les Écologistes) adına Marine Tondelier, bağımsız sol çizgide ise François Ruffin adaylıklarını açıklamışlardır. Mevcut tablo, ortak bir sol aday çıkarılmasının zor olduğunu göstermektedir.",
+                            "**Diğer adaylar**",
+                            "Eski Başbakan Dominique de Villepin, kurduğu La France humaniste (LFH) hareketiyle hazırlıklarını sürdürmektedir. Aşırı sağcı siyasetçi Éric Zemmour ise Temmuz 2026 itibarıyla adaylığını açıklamamıştır. Temmuz 2026 itibarıyla adaylığını ilan eden kişi sayısı 22'ye ulaşmış olmakla birlikte, seçimlere katılabilmek için gerekli olan 500 seçilmiş yetkilinin imzası, bu sayının önemli ölçüde azalmasına neden olacaktır.",
+                            "### Makroekonomik Koşullar",
+                            {
+                                  "type": "table",
+                                  "caption": "Tablo 10. Fransa'nın Temel Makroekonomik Göstergeleri (Ağustos 2026)",
+                                  "headers": [
+                                        "Gösterge",
+                                        "Son Durum (Ağustos 2026)",
+                                        "Kaynak / Not"
+                                  ],
+                                  "rows": [
+                                        [
+                                              "Kamu açığı",
+                                              "2025: %5,1 (2024: %5,8); 2026: Ç2 itibarıyla yıllık kazanılmış açık 156 milyar € (%5,14); Fitch 2026 için %5,2 öngörüyor (hükümetin %5 hedefi ek tedbir olmadan ulaşılamaz görünüyor)",
+                                              "Sayıştay, AB Komisyonu (%5,1), IMF (%4,9)"
+                                        ],
+                                        [
+                                              "Kamu borcu",
+                                              ">3,5 trilyon €; 2026 sonu ~3,62 trilyon € (~GSYH'nin %116'sı)",
+                                              "INSEE, Sayıştay"
+                                        ],
+                                        [
+                                              "Faiz yükü",
+                                              "2026 Ç2 verisiyle kazanılmış 74,9 milyar € (2025'e göre +9,2 milyar, bir yılda +%14)",
+                                              "Fransa Merkez Bankası, Bercy"
+                                        ],
+                                        [
+                                              "10 yıllık OAT",
+                                              "%4,09 (25 Ağu. 2026), 2009'dan bu yana ilk kez %4 aşıldı",
+                                              "Piyasa verileri"
+                                        ],
+                                        [
+                                              "Kredi notu",
+                                              "Fitch A+, durağan (28 Ağu. 2026); S&P A+ (sıradaki karar: 28 Kas. 2026); Moody's Aa3, negatif (sıradaki karar: 24 Eki. 2026); Scope AA-, negatif",
+                                              "Derecelendirme kuruluşları"
+                                        ],
+                                        [
+                                              "Büyüme",
+                                              "2026 Ç1: -%0,2; Ç2: %0,0 (durgunluk); yıl için kazanılmış büyüme: %0,3",
+                                              "INSEE, AB Komisyonu, IMF, S&P"
+                                        ],
+                                        [
+                                              "Enflasyon",
+                                              "İran savaşı ve petrol şokuyla yukarı revize, enerji maliyeti hanelere ~%30 zam etkisi",
+                                              "Fransa Merkez Bankası, sektör analizleri"
+                                        ],
+                                        [
+                                              "İhraç programı",
+                                              "2026: rekor 310 milyar € orta-uzun vadeli",
+                                              "Agence France Trésor"
+                                        ]
+                                  ],
+                                  "source": "Kaynak: INSEE, Informations rapides no. 78 (27 Mart 2026, https://www.insee.fr/fr/statistiques/8956575) ve no. 158 (25 Haziran 2026, https://www.insee.fr/fr/statistiques/9010340); Cour des comptes, kamu maliyesi değerlendirmesi (Haziran 2026, https://www.ccomptes.fr/sites/default/files/2026-06/20260625-reponses-RSPFP-2026.pdf), Agence France Trésor (https://www.aft.gouv.fr); Fitch (12 Eylül 2025), S&P (17 Ekim 2025) ve Moody's (24 Ekim 2025) açıklamaları; Banque de France projeksiyonları (Haziran 2026, https://www.banque-france.fr)."
+                            },
+                            "Bir sonraki cumhurbaşkanı, hangi partiden gelirse gelsin, daralmış bir mali alan, yükselen faiz yükü ve derecelendirme baskısı altında görev yapacaktır. Bu durum, tüm adayların vaat mimarisini kısıtlamakta, ancak kampanya söyleminde mali gerçekçilik ile popülist vaat arasındaki makas, seçmen davranışını RN ve LFI gibi \"sistem karşıtı\" seçeneklere itmektedir.",
+                            "### Dış Güvenlik Ortamı",
+                            "**Doğrulanmış olgular**",
+                            {
+                                  "type": "list",
+                                  "ordered": true,
+                                  "items": [
+                                        "Şubat-Haziran 2026 döneminde yaşanan İran-İsrail-ABD krizi kapsamında, ABD ve İsrail tarafından İran'daki hedeflere yönelik ortak askerî operasyonlar düzenlenmiştir. İran'ın Dinî Lideri Ayetullah Ali Hamaney bu süreçte öldürülmüştür. Aynı dönemde, küresel petrol ticaretinin en kritik geçiş noktalarından biri olan Hürmüz Boğazı Mart-Haziran 2026 arasında fiilen ulaşıma kapanmış, bunun sonucunda Brent ham petrolünün varil fiyatı yaklaşık 120 ABD dolarına yükselmiştir. 15 Haziran 2026'da taraflar arasında varılan ateşkes ve anlaşmanın ardından petrol fiyatı yaklaşık 93 ABD dolarına gerilemiş, ayrıca 60 günlük bir müzakere süreci başlatılmıştır.[fn:26]",
+                                        "Rusya-Ukrayna Savaşı, 2026 yılı itibarıyla beşinci yılına girmiştir. 13 Temmuz 2026'da Paris'te, Ukrayna'ya siyasi ve askerî destek veren 35'ten fazla ülkenin oluşturduğu Gönüllüler Koalisyonu (Coalition of the Willing) zirvesi düzenlenmiştir. Ukrayna Cumhurbaşkanı Volodimir Zelenski, zirvenin ve 14 Temmuz Fransız Milli Bayramı askerî geçit töreninin onur konuğu olmuştur. Avrupa Birliği ise Şubat 2026'da Ukrayna için 90 milyar avroluk kredi paketini onaylamıştır.[fn:27]",
+                                        "Avrupa Birliği ile Birleşik Krallık, Rusya'ya atfedilen siber saldırılar nedeniyle ortak yaptırımlar açıklamıştır. Fransa ile Polonya, Cumhurbaşkanı Emmanuel Macron'un Avrupa'da Fransız nükleer caydırıcılığına ilişkin stratejik diyalog girişimi kapsamında, 10 Temmuz 2026'da Paris'te ilk \"Nükleer Yönlendirme Grubu\" (Nuclear Steering Group) toplantısını gerçekleştirerek nükleer caydırıcılık alanındaki resmî istişarelerini başlatmıştır.[fn:28]"
+                                  ]
+                            },
+                            "Ancak ateşkesin kırılganlığı kısa sürede yeniden ortaya çıkmıştır. 7 Temmuz 2026'da ABD'nin İran'a yönelik yeni saldırılar düzenlemesinin ardından İran'ın Körfez'deki ABD hedeflerine yönelik misillemeleri gelmiş, gelişmeler 7-8 Temmuz'da Ankara'da gerçekleştirilen NATO Zirvesi sırasında uluslararası gündemin merkezine oturmuştur. ABD Başkanı Donald Trump, 8 Temmuz'da Ankara'da önceki ateşkes mutabakatının artık geçerli olmadığını açıklarken, Washington ile Tahran arasındaki askerî gerilim yeniden tırmanmıştır.",
+                            "Temmuz-Ağustos aylarında Hürmüz Boğazı'ndaki deniz trafiği savaş öncesi seviyelerin oldukça altında kalmıştır. ABD'nin İran'a yönelik deniz ablukası ve yaptırım baskısı devam ederken Tahran, ABD'nin askerî operasyonları ve ekonomik baskısı sona ermeden boğazın normal biçimde açılamayacağını savunmuştur. ABD Enerji Bilgi İdaresi (EIA), bölgedeki petrol üretimi ve ticaret akışlarının savaş öncesi seviyelere büyük ölçüde ancak 2027'nin ilk çeyreğinde dönebileceğini öngörmektedir. Brent petrolü Temmuz sonrasında yeniden 80 doların üzerine çıkmış, Ağustos sonunda 90 dolar seviyesini aşmış ve Eylül başında yaklaşık 95 dolara ulaşmıştır. Bu gelişmeler, enerji maliyetleri ve satın alma gücü üzerindeki baskının 2027 Fransa cumhurbaşkanlığı seçimleri öncesinde ekonomik tartışmalar açısından önemli bir dışsal risk unsuru hâline gelmesine katkıda bulunmaktadır.",
+                            "Dış güvenlik gündemi, seçim kampanyasını iki yönde etkilemektedir. Bir yandan \"savaş ekonomisi\" ve savunma harcamaları konsensüsü merkez adaylara kurumsal ağırlık kazandırmakta, öte yandan enerji/fiyat şokları ve \"Fransa önce kendi sorunlarına baksın\" duygusu RN söylemini beslemektedir.",
+                            "### Temel İtici Faktör Analizi (Key Drivers Analysis)",
+                            "Aşağıdaki tablo, temel itici faktörleri seçim sonucu üzerindeki tahminî etkilerine göre sıralamaktadır (1 = en belirleyici).",
+                            {
+                                  "type": "table",
+                                  "caption": "Tablo 11: Temel İtici Faktörler ve Seçim Sonucuna Etkileri",
+                                  "headers": [
+                                        "Sıra",
+                                        "İtici Faktör",
+                                        "Etki",
+                                        "Gerçekleşme Olasılığı",
+                                        "Zaman Ufku",
+                                        "Yön (Kimin Lehine)"
+                                  ],
+                                  "rows": [
+                                        [
+                                              "1",
+                                              "Yaşam maliyeti / satın alma gücü (enerji şoku dâhil)",
+                                              "Çok yüksek",
+                                              "Yüksek (süregelen)",
+                                              "Sürekli",
+                                              "RN, kısmen LFI"
+                                        ],
+                                        [
+                                              "2",
+                                              "Le Pen'in adli durumu (Yargıtay kararı)",
+                                              "Çok yüksek",
+                                              "Yüksek (Yargıtay kararı birinci turdan önce açıklayacağını duyurdu)",
+                                              "Ocak-Nisan 2027",
+                                              "Belirsiz (hem mağduriyet, hem yıpranma)"
+                                        ],
+                                        [
+                                              "3",
+                                              "Merkez/merkez sağın tekleşme kapasitesi",
+                                              "Çok yüksek",
+                                              "Orta-yüksek",
+                                              "Eylül 2026-Ocak 2027",
+                                              "RN karşıtı blok"
+                                        ],
+                                        [
+                                              "4",
+                                              "Göç ve güvenlik algısı",
+                                              "Yüksek",
+                                              "Yüksek",
+                                              "Sürekli",
+                                              "RN, Retailleau"
+                                        ],
+                                        [
+                                              "5",
+                                              "Kamu maliyesi / not indirimi / piyasa baskısı",
+                                              "Yüksek",
+                                              "Orta",
+                                              "Ağustos-Aralık 2026",
+                                              "Sistem karşıtları (kriz hâlinde)"
+                                        ],
+                                        [
+                                              "6",
+                                              "2027 bütçesi ve hükümetin ayakta kalması",
+                                              "Yüksek",
+                                              "Orta",
+                                              "Ekim-Aralık 2026",
+                                              "Belirsiz"
+                                        ],
+                                        [
+                                              "7",
+                                              "Solun parçalanması / PS ön seçimi",
+                                              "Yüksek",
+                                              "Yüksek",
+                                              "Sonbahar 2026",
+                                              "RN ve merkez"
+                                        ],
+                                        [
+                                              "8",
+                                              "Orta Doğu (İran anlaşmasının akıbeti, petrol)",
+                                              "Orta-yüksek",
+                                              "Orta",
+                                              "2026 2. yarı",
+                                              "Dalgalı"
+                                        ],
+                                        [
+                                              "9",
+                                              "Ukrayna/Rusya (cephe, müzakere, hibrit tehdit)",
+                                              "Orta-yüksek",
+                                              "Yüksek",
+                                              "Sürekli",
+                                              "Merkez (güvenlik) / RN (yorgunluk)"
+                                        ],
+                                        [
+                                              "10",
+                                              "Yabancı müdahale ve YZ-dezenformasyon",
+                                              "Orta-yüksek",
+                                              "Yüksek - Gerçekleşti (Temmuz-Ağustos 2026'da Philippe, Glucksmann ve Attal hedef alındı)",
+                                              "Ocak-Mayıs 2027",
+                                              "Ağırlıkla RN lehine dış aktör tercihi (değerlendirme)"
+                                        ],
+                                        [
+                                              "11",
+                                              "Kurumlara güven",
+                                              "Orta-yüksek",
+                                              "Yüksek",
+                                              "Sürekli",
+                                              "Sistem dışı adaylar aleyhine"
+                                        ],
+                                        [
+                                              "12",
+                                              "Genç seçmen davranışı (sandığa gitmeme)",
+                                              "Orta",
+                                              "Yüksek",
+                                              "Nisan 2027",
+                                              "Sol (katılım düşükse)"
+                                        ]
+                                  ],
+                                  "source": "Kaynak: Yazarın değerlendirmesi"
+                            }
+                      ],
+                      "en": [
+                            "### Executive Summary",
+                            "France is facing one of the most acute periods of institutional instability since the establishment of the Fifth Republic in 1958. President Emmanuel Macron's decision in June 2024 to dissolve the National Assembly and call snap legislative elections produced a parliament fractured into three blocs with no majority, resulting in the country changing five prime ministers in less than two years.[fn:1] This summary presents the core findings of the report, the current balance of power, and the 2027 election forecasts.",
+                            "#### Current Outlook",
+                            "France is entering the 2027 presidential election amidst one of the most fragile domestic political environments and tense external contexts in its history. Emmanuel Macron is barred from running again due to constitutional term limits, while the three-bloc National Assembly without a majority resulting from his 2024 dissolution decision persists. Prime Minister Sébastien Lecornu's government is in a minority position and survives through recourse to Article 49.3 and successive motions of no confidence (most recently a climate-themed motion of no confidence rejected by 132 votes on 6 July 2026).[fn:2]",
+                            "The economic backdrop continues to deteriorate. The 2025 public deficit stands at 5.1% of GDP,[fn:3] public debt exceeds the €3.5 trillion threshold (117.5% of GDP),[fn:4] and the 2026 debt-service interest burden is approximately €77 billion.[fn:5] S&P and Fitch downgraded France to A+ in autumn 2025.[fn:6] On 28 August 2026, Fitch affirmed the A+ rating with a stable outlook, while warning of high debt, political uncertainty hindering fiscal consolidation, and low growth potential. The February–June 2026 Iran war and the Strait of Hormuz crisis drove up energy prices, weakening growth (2026 growth forecast of 0.8%) and complicating budget preparation.[fn:7] The 17 June agreement collapsed, and the U.S. naval blockade continues. Brent crude oil rose back into the $95 range in early September 2026.",
+                            "#### Decisive Turning Point",
+                            "On 7 July 2026, the Paris Court of Appeal upheld the conviction of Marine Le Pen (RN) in the European Parliament assistants case, but reduced her ineligibility ban to 15 months already served in practice, thereby clearing the way for her candidacy.[fn:8] That same evening, Le Pen announced her candidacy for the fourth time, while Jordan Bardella, who had previously been put forward as presidential candidate, stepped back into the role of \"candidate for Prime Minister.\" In July 2026 polls, Le Pen leads by a wide margin in the first round at 34–35.5% and wins second-round matchups.[fn:9]",
+                            "On the evening of 7 July, Le Pen also announced that she had appealed the appellate ruling to the Court of Cassation (Cour de cassation). Because the appeal suspends enforcement of the sentence, Le Pen will conduct her campaign without an electronic monitoring bracelet. The Court of Cassation announced that it could rule on the case before the first round (18 April 2027), likely by early April 2027.",
+                            "#### Most Likely Scenario",
+                            "The qualification of the RN candidate for the second round is currently the baseline scenario (~85% probability). The central uncertainty lies in which candidate will face the RN nominee in the runoff and whether the \"Republican Front\" (Front républicain) reflex—whereby voters of diverse political parties unite behind a single candidate to keep the far right out of power in France—will prove effective for a fourth time.",
+                            "The centrist bloc representing President Emmanuel Macron's political line entered a rapid consolidation process in July–August 2026. On 1 July, LR parliamentary group leader Laurent Wauquiez called on Bruno Retailleau to withdraw from the race and endorsed former Prime Minister Édouard Philippe. On 17 August, Minister of Justice Gérald Darmanin withdrew from the race and rallied behind Philippe. While Philippe has been politically weakened by the judicial investigation concerning the \"Cité Numérique\" project in Le Havre,[fn:10] former Prime Minister Gabriel Attal is likewise struggling to unite centrist voters under a single banner.",
+                            "Current indicators point to a landscape in which, for the first time since the direct popular election of the President of the Republic began in France in 1965,[fn:11] the probability of the far right winning the presidential election is roughly equal to its probability of losing. August 2026 data shifted this balance in favor of the RN: in Elabe's 26–28 August survey, Le Pen wins every tested second-round matchup (52.5–47.5 against Philippe; 57–43 against Attal and Glucksmann; 69.5–30.5 against Mélenchon). This report characterizes an RN victory as the single most likely outcome (~45%), while the victory of any non-RN candidate remains slightly more probable overall (~55%).",
+                            "#### Principal Uncertainties",
+                            {
+                                  "type": "list",
+                                  "ordered": true,
+                                  "items": [
+                                        "The substance of the Court of Cassation's ruling in the Le Pen case and its timing within the campaign calendar,",
+                                        "Whether the consolidation of the center and center-right around Philippe will be completed (the decisions of Attal and Retailleau),",
+                                        "The outcome of the 9–17 October 2026 social democratic primary and whether the Glucksmann–Mélenchon rivalry will consolidate or further fragment the left,",
+                                        "The risk of government collapse over the 2027 budget to be tabled on 30 September and snap legislative elections,",
+                                        "The trajectory of the Strait of Hormuz crisis, oil prices, and the purchasing-power shock,",
+                                        "The scale of social mobilization beginning with the 29 September general strike day,",
+                                        "The scale of Russia-linked disinformation operations."
+                                  ]
+                            },
+                            "### Current Political Situation in France (September 2026)",
+                            "**President of the Republic**",
+                            "Emmanuel Macron is in the second half of his second and final term. Barred from seeking re-election in 2027, he has effectively become a \"lame-duck\" leader. Although his public approval rating has partially recovered from historic lows, following the loss of his parliamentary majority he has shifted his authority predominantly toward defense and foreign policy (domaine réservé).",
+                            "**Prime Minister and Government**",
+                            "Sébastien Lecornu (Renaissance) is the fifth prime minister to take office within two years. His government is a fragile cabinet lacking a parliamentary majority. In October 2025, by suspending the 2023 pension reform until 2027 (freezing the retirement age at 62 years and 9 months rather than 64), he secured the support or abstention of the Socialists and thereby survived a motion of no confidence.[fn:17]",
+                            "On 29 August 2026, Lecornu confirmed that he would not be a candidate in the 2027 presidential election and stated that his priority is the budget. He characterizes the 2027 budget to be presented on 30 September as a \"transitional budget\" containing no tax increases and comprising measures reversible in the event of a change in government. In a letter addressed to parliamentarians on 22 August, he argued that postponing the budget until after the election would amount to \"choosing disorder.\"",
+                            "**Parliament**",
+                            "The National Assembly is divided into three blocs, and no bloc reaches the absolute majority threshold of 289 seats.[fn:18] As a single party, the RN holds the largest group in the Assembly. The left forms the largest bloc overall but remains fragmented. The center is in office yet in a minority. The government relies in practice on a loose \"common foundation\" (socle commun) arrangement between the center and LR, alongside case-by-case support or abstention from the PS.",
+                            "**Opposition and Public Opinion**",
+                            "While the RN positions itself as an \"alternative government,\" LFI exerts continuous pressure through motions of no confidence. LR, meanwhile, pursues a line of contributing to the government while maintaining oppositional rhetoric. The prevailing public sentiment is \"instability fatigue.\" Because a new dissolution became constitutionally possible again as of July 2025, the prospect of snap legislative elections hangs constantly over the political scene like a Sword of Damocles. Although this uncertainty subsided somewhat with the passage of the 2026 budget, it remains structurally unresolved.",
+                            "### Analysis of Recent Elections",
+                            "#### Presidential Elections (2017, 2022)",
+                            {
+                                  "type": "table",
+                                  "caption": "Table 6: Results of the 2017 and 2022 French Presidential Elections",
+                                  "headers": [
+                                        "Election",
+                                        "First Round (Leading Candidates)",
+                                        "Second Round Result"
+                                  ],
+                                  "rows": [
+                                        [
+                                              "2017",
+                                              "Macron 24.0%; Le Pen 21.3%; Fillon 20.0%; Mélenchon 19.6%",
+                                              "Macron 66.1%; Le Pen 33.9%"
+                                        ],
+                                        [
+                                              "2022",
+                                              "Macron 27.9%; Le Pen 23.2%; Mélenchon 22.0%; Zemmour 7.1%",
+                                              "Macron 58.6%; Le Pen 41.5%"
+                                        ]
+                                  ],
+                                  "source": "Source: Ministère de l'
