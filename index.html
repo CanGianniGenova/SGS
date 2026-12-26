@@ -2318,6 +2318,15 @@
             </div>
           </div>
         </div>
+
+        <div class="mt-10 text-center">
+          <blockquote class="font-serif italic text-[21.33px] sm:text-[23.33px] text-ink leading-relaxed mb-2">
+            ${lang === 'en' ? '“Peace at home, peace in the world.”' : '“Yurtta sulh, cihanda sulh.”'}
+          </blockquote>
+          <div class="text-sm text-mutedink">
+            Gazi Mustafa Kemal Atatürk (1881–1938)
+          </div>
+        </div>
       `;
 
       return renderTwoColumnShell({
@@ -2362,10 +2371,14 @@
 
         <div class="mt-10 text-center">
           <blockquote class="font-serif italic text-[21.33px] sm:text-[23.33px] text-ink leading-relaxed mb-2">
-            ${lang === 'en' ? '“To discover the limits of the possible, one must dare to venture into the impossible.”' : '“İmkânın sınırını görmek için imkânsızı denemek lazım.”'}
+            ${lang === 'en'
+              ? '“To discover the limits of the possible, one must dare to venture into the impossible.”'
+              : '“İmkânın sınırını görmek için imkânsızı denemek lazım.”'}
           </blockquote>
           <div class="text-sm text-mutedink">
-            ${lang === 'en' ? 'Sultan Mehmed II (1432–1481)' : 'Fatih Sultan Mehmed Han Hazretleri(1432–1481)'}
+            ${lang === 'en'
+              ? 'Sultan Mehmed II (1432–1481)'
+              : 'Fatih Sultan Mehmed Han Hazretleri (1432–1481)'}
           </div>
         </div>
       `;
@@ -2383,6 +2396,21 @@
     function renderGovernanceDocView(docKey) {
       const lang = state.lang;
       const t = CONTENT[lang];
+
+      const neutralityClauses = lang === 'en' ? [
+        'Grand Strategy Society respects the political, religious and philosophical convictions of all its members and participants. The Society shall not serve as a representative, advocate or opponent of any political ideology, political party, religion or religious denomination. All members and participants shall be treated equally, irrespective of their personal beliefs and convictions.',
+        'Academic activities, meetings, deliberations and exchanges of ideas conducted within the Society shall not concern political party affiliations, day-to-day political polemics, personal partisan opinions or religious convictions. Such matters fall outside the scope of the Society’s institutional discussions and activities.',
+        'The Society’s intellectual and academic activities shall be grounded in official policy documents, strategic papers, reports and other publicly available institutional sources issued by the competent authorities of the Republic of Türkiye concerning national security, foreign policy, defence, economic policy and strategic objectives.',
+        'The national interests, state policies, grand strategy and foreign policy of the Republic of Türkiye shall be examined, assessed and discussed within the framework of official documents and public statements issued by the relevant state institutions. Exchanges of ideas within the Society shall be conducted with reference to this official policy framework and its documented institutional objectives.',
+        'The Society shall uphold institutional integrity, intellectual discipline, the verifiability of sources, academic integrity and mutual respect in all its activities. Assessments and discussions shall be grounded in open-source materials, documentary evidence and analytical inquiry rather than personal opinion.'
+      ] : [
+        'Grand Strategy Society, üyelerinin ve katılımcılarının siyasi, dinî ve felsefi görüşlerine saygı gösterir. Cemiyet, herhangi bir siyasi ideolojinin, siyasi partinin, dinî inancın veya mezhebin temsilcisi, savunucusu ya da karşıtı değildir. Tüm üyeler ve katılımcılar, kişisel görüş ve inançları bakımından eşit kabul edilir.',
+        'Cemiyet bünyesinde gerçekleştirilen akademik çalışmalar, toplantılar, müzakereler ve fikir alışverişleri siyasi parti tercihleri, gündelik siyasi polemikler, kişisel siyasi kanaatler veya dinî görüşler üzerine yürütülemez. Bu tür konular, cemiyetin faaliyetlerinin ve kurumsal tartışmalarının kapsamı dışındadır.',
+        'Cemiyetin fikrî ve akademik faaliyetleri; Türkiye Cumhuriyeti’nin millî güvenlik, dış politika, savunma, ekonomi ve stratejik hedeflerine ilişkin devlet kurumları tarafından kamuya açık olarak yayımlanan resmî politika belgeleri, strateji dokümanları, raporlar ve diğer kurumsal kaynaklar esas alınarak yürütülür.',
+        'Türkiye Cumhuriyeti’nin millî menfaatleri, devlet politikaları, büyük stratejisi ve dış politikası; ilgili devlet kurumlarının kamuya açık resmî belgeleri ve açıklamaları çerçevesinde incelenir, değerlendirilir ve tartışılır. Cemiyet bünyesindeki fikir alışverişleri, söz konusu resmî politika çerçevesi ve belgelenmiş kurumsal hedefler esas alınarak gerçekleştirilir.',
+        'Cemiyet, çalışmalarında kurumsal ciddiyeti, fikrî disiplini, kaynakların doğrulanabilirliğini, akademik dürüstlüğü ve karşılıklı saygıyı esas alır. Bütün değerlendirmeler, kişisel kanaatlerden ziyade açık kaynaklara, belgelere ve analitik incelemelere dayandırılır.'
+      ];
+
       const docs = {
         'founding-charter': {
           title: t.nav.foundingCharter,
@@ -2390,12 +2418,14 @@
             { num: 'Article I', heading: 'Name and Independent Character', body: 'The Society for Grand Strategy is an independent, nonpartisan thought and research society committed to the rigorous and interdisciplinary study of intelligence, military history, statecraft, security, and strategy. True to its founding principles, the Society maintains complete intellectual autonomy from partisan affiliations and commercial interests.' },
             { num: 'Article II', heading: 'Intellectual Mandate and Historical Continuity', body: 'Drawing upon Turkish military history, diplomatic experience, and the millennia-old Turkish tradition of statecraft, the Society serves as a permanent forum for reasoned deliberation, historical reflection, and strategic inquiry—uniting scholars, practitioners, and emerging researchers in the service of enduring strategic culture.' },
             { num: 'Article III', heading: 'Open Scholarship and Civic Responsibility', body: 'All seminars, research initiatives, and educational programmes conducted under the auspices of the Society rely exclusively on open-source documentation and established academic literature. Intellectual liberty is exercised alongside scholarly responsibility, constitutional respect, and institutional dignity.' },
-            { num: 'Article IV', heading: 'Intergenerational Stewardship', body: 'The Society is founded not as a transient initiative, but as an enduring collegial institution in which each generation of members and fellows contributes to the intellectual formation of the next.' }
+            { num: 'Article IV', heading: 'Intergenerational Stewardship', body: 'The Society is founded not as a transient initiative, but as an enduring collegial institution in which each generation of members and fellows contributes to the intellectual formation of the next.' },
+            { num: 'Article V', heading: 'Neutrality, Mutual Respect and Framework of Intellectual Activities', items: neutralityClauses }
           ] : [
             { num: 'Madde I', heading: 'Ad ve Bağımsız Nitelik', body: 'Grand Strategy Cemiyeti; istihbarat, askerî tarih, devlet yönetimi, güvenlik ve strateji alanlarında titiz ve disiplinler arası çalışmalar yürütmeye adanmış bağımsız ve tarafsız bir düşünce ve araştırma topluluğudur. Kuruluş ilkelerine bağlı kalarak her türlü partizan bağlılıktan ve ticari menfaatten bağımsızlığını muhafaza eder.' },
             { num: 'Madde II', heading: 'Entelektüel Gaye ve Tarihsel Süreklilik', body: 'Türk askerî tarihinden, diplomasi tecrübesinden ve binlerce yıllık Türk devlet geleneğinden beslenen Cemiyet; akademisyenleri, uygulayıcıları ve genç araştırmacıları kalıcı bir stratejik düşünce kültürü etrafında bir araya getiren sürekli bir fikir müzakeresi ve araştırma zemini sunar.' },
             { num: 'Madde III', heading: 'Açık Kaynak İlkesi ve Sorumluluk', body: 'Cemiyet bünyesinde yürütülen tüm seminerler, araştırma faaliyetleri ve eğitim programları yalnızca kamuya açık kaynaklara ve akademik literatüre dayanır. Fikrî hürriyet; bilimsel sorumluluk, hukuka saygı ve kurumsal vakar ile birlikte icra edilir.' },
-            { num: 'Madde IV', heading: 'Nesiller Arası Süreklilik', body: 'Cemiyet, geçici bir girişim olarak değil; her dönem mensuplarının ve mezunlarının kendilerinden sonraki neslin entelektüel gelişimine katkı sunduğu kalıcı bir ilim ve fikir topluluğu olarak tesis edilmiştir.' }
+            { num: 'Madde IV', heading: 'Nesiller Arası Süreklilik', body: 'Cemiyet, geçici bir girişim olarak değil; her dönem mensuplarının ve mezunlarının kendilerinden sonraki neslin entelektüel gelişimine katkı sunduğu kalıcı bir ilim ve fikir topluluğu olarak tesis edilmiştir.' },
+            { num: 'Madde V', heading: 'Tarafsızlık, Saygı ve Fikrî Faaliyetlerin Çerçevesi', items: neutralityClauses }
           ]
         },
         'code-of-conduct': {
@@ -2405,13 +2435,15 @@
             { num: 'Section II', heading: 'Nonpartisan Deliberation and Institutional Neutrality', body: 'While individual members hold diverse scholarly and civic perspectives, deliberations within the Society remain strictly nonpartisan and analytical. No member or fellow may invoke the name of the Society for partisan advocacy, personal promotion, or unauthorised public representation.' },
             { num: 'Section III', heading: 'Discretion and Trust in Seminar Discussions', body: 'To encourage candid, reflective, and constructive intellectual exchange during seminars, roundtables, and reading groups, participants observe scholarly discretion regarding the attribution of remarks made in closed academic sessions unless explicit consent is granted.' },
             { num: 'Section IV', heading: 'Strict Adherence to Open-Source Boundaries', body: 'Participants must never introduce, solicit, or discuss classified, restricted, or non-public official information in any Society activity. All discussions and written submissions remain strictly within the bounds of public academic literature and lawful open sources.' },
-            { num: 'Section V', heading: 'Dignity, Humility, and Personal Conduct', body: 'Members and fellows are expected to embody intellectual humility, patience, and seriousness of purpose both within the Society and in their broader academic and professional endeavours.' }
+            { num: 'Section V', heading: 'Dignity, Humility, and Personal Conduct', body: 'Members and fellows are expected to embody intellectual humility, patience, and seriousness of purpose both within the Society and in their broader academic and professional endeavours.' },
+            { num: 'Section VI', heading: 'Neutrality, Mutual Respect and Framework of Intellectual Activities', items: neutralityClauses }
           ] : [
             { num: 'Bölüm I', heading: 'Nezaket, Vakar ve Karşılıklı Saygı', body: 'Klasik ilim cemiyetlerinin ve diplomasi çevrelerinin köklü geleneklerinden ilham alan Cemiyet toplantılarında nezaket, ölçülülük ve karşılıklı saygı esastır. Üyeler ve katılımcılar farklı görüşleri yalnızca entelektüel ve bilimsel gerekçeleri üzerinden müzakere eder.' },
             { num: 'Bölüm II', heading: 'Tarafsız Müzakere ve Kurumsal Bağımsızlık', body: 'Mensupların bireysel akademik ve fikrî çeşitliliği korunmakla birlikte, Cemiyet bünyesindeki tüm çalışmalar ve tartışmalar partiler üstü ve analitik bir zeminde yürütülür. Hiçbir üye veya katılımcı Cemiyet adını kişisel tanıtım veya yetkisiz temsil amacıyla kullanamaz.' },
             { num: 'Bölüm III', heading: 'Seminer Oturumlarında Güven ve Ketumiyet', body: 'Seminerler, yuvarlak masa toplantıları ve okuma gruplarında açık ve yapıcı bir fikir alışverişi ortamını korumak amacıyla, kapalı akademik oturumlarda dile getirilen değerlendirmelerin açık rıza olmaksızın dışarıya atfedilmemesi esastır.' },
             { num: 'Bölüm IV', heading: 'Açık Kaynak Sınırlarına Tam Riayet', body: 'Cemiyet faaliyetlerinde gizli, hizmete özel veya kamuya açık olmayan resmî bilgilerin paylaşılması, talep edilmesi ya da tartışılması kesinlikle yasaktır. Tüm çalışmalar yalnızca kamuya açık akademik literatür çerçevesinde yürütülür.' },
-            { num: 'Bölüm V', heading: 'Tevazu ve Akademik Ciddiyet', body: 'Üyelerin ve Fellowship Programı katılımcılarının hem Cemiyet çatısı altında hem de dışarıdaki akademik ve mesleki faaliyetlerinde entelektüel tevazu, sabır ve ciddiyet ilkelerine uygun hareket etmeleri beklenir.' }
+            { num: 'Bölüm V', heading: 'Tevazu ve Akademik Ciddiyet', body: 'Üyelerin ve Fellowship Programı katılımcılarının hem Cemiyet çatısı altında hem de dışarıdaki akademik ve mesleki faaliyetlerinde entelektüel tevazu, sabır ve ciddiyet ilkelerine uygun hareket etmeleri beklenir.' },
+            { num: 'Bölüm VI', heading: 'Tarafsızlık, Saygı ve Fikrî Faaliyetlerin Çerçevesi', items: neutralityClauses }
           ]
         },
         'academic-ethics': {
@@ -2437,7 +2469,12 @@
             <div>
               <div class="text-xs uppercase tracking-[0.16em] text-editorial font-medium mb-1">${art.num}</div>
               <h2 class="font-serif text-2xl font-semibold text-ink mb-2.5">${art.heading}</h2>
-              <p class="text-[15.5px] text-mutedink leading-relaxed">${art.body}</p>
+              ${art.items
+                ? `<ol class="list-decimal pl-5 space-y-3 text-[15.5px] text-mutedink leading-relaxed">
+                    ${art.items.map(item => `<li>${item}</li>`).join('')}
+                  </ol>`
+                : `<p class="text-[15.5px] text-mutedink leading-relaxed">${art.body}</p>`
+              }
             </div>
           `).join('')}
         </div>
@@ -2558,203 +2595,186 @@
         {
           num: '02',
           title: 'Statement of Motivation',
-          desc: 'Begin by introducing yourself; we wish to get to know your character beyond your curriculum vitae. Explain your motivation through a concrete experience, and articulate why you are a suitable candidate and how the programme aligns with your personal and intellectual goals.'
+          desc: 'The Statement of Motivation is evaluated to understand why the candidate wishes to join the programme, their intellectual curiosity, and how they intend to contribute to the Society.'
         },
         {
           num: '03',
-          title: 'Individual Interview',
-          desc: 'At this stage, sufficient conviction regarding your interest in the Society’s fields of study will have been established. The interview will evaluate your compatibility with the cohort community, your social skills, and your alignment with the Society’s principles; you are expected to demonstrate your multifaceted personality, general knowledge, and intellectual depth.'
+          title: 'Interview',
+          desc: 'Individual interviews assess the candidate’s analytical depth, communication discipline, openness to diverse perspectives, and commitment to the Society’s founding principles.'
         }
       ] : [
         {
           num: '01',
           title: 'Özgeçmiş (CV)',
-          desc: 'Özgeçmişinizin, motivasyonunuzu ve Cemiyetin çalışma alanları olan istihbarat, güvenlik ve stratejiye duyduğunuz ilginin sürekliliğini yansıtması beklenmektedir.'
+          desc: 'Özgeçmişinizin; Cemiyetimizin temel çalışma alanları olan istihbarat, güvenlik ve strateji konularına duyduğunuz ilgiyi, bu alandaki sürekliliğinizi ve motivasyonunuzu yansıtması beklenmektedir.'
         },
         {
           num: '02',
           title: 'Motivasyon Mektubu',
-          desc: 'Öncelikle kendinizi tanıtınız; özgeçmişinizin ötesinde şahsiyetinizi tanımak istiyoruz. Somut bir deneyiminiz üzerinden motivasyonunuzu açıklayınız. Programa neden uygun bir aday olduğunuzu ve programın şahsi ve entelektüel hedeflerinizle nasıl örtüştüğünü ifade ediniz.'
+          desc: 'Motivasyon mektubu; adayın programa neden katılmak istediğini, entelektüel merakını ve Cemiyete nasıl katkı sunmayı hedeflediğini değerlendirmek amacıyla incelenmektedir.'
         },
         {
           num: '03',
-          title: 'Bireysel Mülakat',
-          desc: 'Bu aşamada, Cemiyetin çalışma alanlarına duyduğunuz ilgi hususunda yeterli kanaat edinilmiş olacaktır. Mülakatta, dönem topluluğuna uyumunuz, sosyal becerileriniz ve Cemiyetin ilkelerini benimseme düzeyiniz değerlendirilecektir. Çok yönlü kişiliğiniz, genel kültürünüzü ve entelektüel birikiminizi ortaya koymanız beklenmektedir.'
+          title: 'Mülakat',
+          desc: 'Bireysel mülakatlarda adayın analitik derinliği, ifade kabiliyeti, farklı perspektiflere açıklığı ve Cemiyetin temel ilkelerine olan bağlılığı değerlendirilmektedir.'
         }
       ];
 
       const contentHtml = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-10">
-          <div class="lg:col-span-8 text-[15px] text-ink leading-[1.72]">
-            ${lang === 'en' ? `
-              <p class="mb-3.5">
-                Marshal Mustafa Fevzi Çakmak was born in Istanbul in 1876. He graduated from the Military Academy in 1896 as a lieutenant and from the Staff College in 1898 as a staff captain. Having served in the Italo-Turkish and Balkan Wars, he held corps and army commands on the Gallipoli, Caucasian, and Palestine fronts during the First World War, becoming Chief of the General Staff on 24 December 1918.
-              </p>
-              <p class="mb-3">
-                After serving as Minister of War in 1920, he travelled to Anatolia and joined the War of Independence. He served as Deputy for Kozan, Minister of National Defence, and Chairman of the Council of Ministers; following the victory in the Battle of the Dumlupınar (Başkomutanlık Meydan Muharebesi) on 31 August 1922, he was promoted to the rank of Marshal (Müşir) upon the recommendation of Mustafa Kemal Atatürk. Appointed Chief of the General Staff on 3 August 1921, he held this office until 12 January 1944, becoming the longest-serving Chief of the General Staff in the history of the Republic.
-              </p>
-              <p class="mb-0 text-sm text-mutedink">
-                <a href="https://ataturkansiklopedisi.gov.tr/detay/702/fevzi-cakmak-1876-1950" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-editorial">
-                  Source: Atatürk Ansiklopedisi
-                </a>
-              </p>
-            ` : `
-              <p class="mb-3.5">
-                Mareşal Mustafa Fevzi Çakmak, 1876 yılında İstanbul’da doğmuştur. 1896’da Harp Okulundan teğmen, 1898’de Harp Akademisinden kurmay yüzbaşı olarak mezun olmuştur. Trablusgarp ve Balkan Savaşlarında görev alan Çakmak, I. Dünya Savaşında Çanakkale, Kafkas ve Filistin cephelerinde kolordu ve ordu komutanlıkları yapmış; 24 Aralık 1918’de Genelkurmay Başkanlığına getirilmiştir.
-              </p>
-              <p class="mb-3">
-                1920’de Harbiye Nazırlığı görevinde bulunduktan sonra Anadolu’ya geçerek Millî Mücadeleye katılmıştır. Kozan Milletvekilliği, Millî Savunma Bakanlığı ve İcra Vekilleri Heyeti Reisliği görevlerini yürütmüş; Başkomutanlık Meydan Muharebesinin kazanılmasının ardından 31 Ağustos 1922’de Mustafa Kemal Atatürk’ün önerisiyle Müşir (Mareşal) rütbesine yükseltilmiştir. 3 Ağustos 1921’de atandığı Genelkurmay Başkanlığı görevini 12 Ocak 1944’e kadar sürdürerek Cumhuriyet tarihinin en uzun süre görev yapan Genelkurmay Başkanı olmuştur.
-              </p>
-              <p class="mb-0 text-sm text-mutedink">
-                <a href="https://ataturkansiklopedisi.gov.tr/detay/702/fevzi-cakmak-1876-1950" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-editorial">
-                  Kaynak: Atatürk Ansiklopedisi
-                </a>
-              </p>
-            `}
-          </div>
-
-          <div class="lg:col-span-4 flex flex-col items-start">
+        <div class="mb-10">
+          <div class="flex flex-col sm:flex-row gap-7 items-start">
             <img
               src="./fevzi-cakmak.jpg"
               alt="Mareşal Mustafa Fevzi Çakmak"
-              class="w-full max-w-[230px] h-auto object-cover block"
+              class="w-40 sm:w-44 h-auto object-cover shrink-0 block"
             />
+            <div class="prose-editorial text-[15.5px]">
+              ${lang === 'en' ? `
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-3">Why Marshal Fevzi Çakmak?</h2>
+                <p>
+                  Marshal Mustafa Fevzi Çakmak (1876–1950) stands among the foundational figures of modern Turkish military history and strategic thought. Serving as Chief of the General Staff of the Republic of Türkiye for over two decades, he demonstrated exemplary discipline, foresight, humility, and institutional stewardship.
+                </p>
+                <p class="mb-0">
+                  Naming the Society’s flagship fellowship in his honour reflects our commitment to rational inquiry, rigorous scholarship, and the enduring continuity of Turkish strategic culture.
+                </p>
+              ` : `
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-3">Neden Mareşal Fevzi Çakmak?</h2>
+                <p>
+                  Mareşal Mustafa Fevzi Çakmak (1876–1950), modern Türk askerî tarihinin ve stratejik düşünce geleneğinin en önemli kurucu şahsiyetlerinden biridir. Yirmi yılı aşkın süre Türkiye Cumhuriyeti Genelkurmay Başkanlığı görevini yürütmüş; disiplini, öngörüsü, tevazusu ve kurumsal vakar anlayışıyla kalıcı bir iz bırakmıştır.
+                </p>
+                <p class="mb-0">
+                  Cemiyetimizin amiral gemisi olan Fellowship Programının onun adını taşıması; akılcı sorgulamaya, bilimsel titizliğe ve Türk stratejik kültürünün sürekliliğine duyduğumuz bağlılığın bir ifadesidir.
+                </p>
+              `}
+            </div>
           </div>
         </div>
 
-        <section class="mb-14">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
-              ${lang === 'en' ? 'Programme Overview' : 'Program Özeti'}
-            </h2>
-            <div class="text-xs uppercase tracking-[0.16em] text-editorial font-medium">
-              ${lang === 'en' ? 'Applications Opening Soon' : 'Başvurular Yakında Açılıyor'}
-            </div>
-          </div>
-
-          <div class="prose-editorial mb-9">
-            ${lang === 'en' ? `
-              <p>
-                The Marshal Fevzi Çakmak Fellowship on Intelligence Studies is an interdisciplinary research and learning programme designed to encourage rigorous, open-source scholarship in intelligence studies, security, and strategy. Bringing together ten selected fellows for a twelve-month term, the programme combines structured seminars, expert talks, guided reading groups, analytical case studies, and independent research.
-              </p>
-              <p class="mb-0">
-                As a founding principle of the Society, every activity within the fellowship relies exclusively on publicly available open sources and established academic literature. No classified or restricted information is shared, requested, or discussed.
-              </p>
-            ` : `
-              <p>
-                Mareşal Fevzi Çakmak İstihbarat Çalışmaları Fellowship Programı; istihbarat çalışmaları, güvenlik ve strateji alanlarında disiplinler arası ve açık kaynak temelli araştırmayı teşvik etmek amacıyla tasarlanmış bir eğitim ve araştırma programıdır. On iki ay boyunca on kişilik sabit bir katılımcı grubuyla yürütülen program; yapılandırılmış seminerleri, uzman konuşmalarını, okuma gruplarını, vaka analizlerini ve bağımsız araştırma çalışmalarını bir araya getirir.
-              </p>
-              <p class="mb-0">
-                Cemiyetimizin temel ilkesi gereği program kapsamındaki tüm faaliyetler yalnızca kamuya açık kaynaklara ve akademik literatüre dayandırılır; gizli veya sınıflandırılmış hiçbir bilgi paylaşılmaz, talep edilmez ve tartışılmaz.
-              </p>
-            `}
-          </div>
-
-          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink mb-4">
+        <div class="mb-12">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-5">
             ${lang === 'en' ? 'Key Information' : 'Temel Bilgiler'}
-          </h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
             ${keyInfoItems.map(item => `
               <div>
                 <div class="text-[11px] uppercase tracking-[0.15em] text-editorial font-medium mb-1">${item.label}</div>
-                <div class="text-sm sm:text-[15px] text-ink font-medium">${item.value}</div>
+                <div class="text-[15.5px] font-medium text-ink leading-snug">${item.value}</div>
               </div>
             `).join('')}
           </div>
-        </section>
+        </div>
 
-        <section class="mb-14">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-            <div>
-              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
-                ${lang === 'en' ? 'Curriculum Modules (I – X)' : 'Müfredat Modülleri (I – X)'}
-              </h2>
-            </div>
-            <a href="#fellowship-content" data-route="fellowship-content" class="text-xs uppercase tracking-[0.15em] font-medium text-editorial hover:underline underline-offset-4 shrink-0">
-              ${lang === 'en' ? 'View Full Content' : 'Tam İçeriği Gör'} &rarr;
-            </a>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-1">
-            ${CURRICULUM_MODULES.map(mod => `
-              <div class="py-2.5 flex items-baseline gap-4">
-                <span class="font-serif text-sm font-semibold text-editorial w-7 shrink-0">${mod.num}</span>
-                <span class="text-[15px] text-ink">${mod.title[lang]}</span>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-
-        <section class="mb-14">
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-6">
-            ${lang === 'en' ? 'Target Disciplines' : 'Hedeflenen Disiplinler'}
+        <div class="mb-12">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-4">
+            ${lang === 'en' ? 'An Interdisciplinary Approach' : 'Disiplinler Arası Bir Yaklaşım'}
           </h2>
+          <p class="text-[15.5px] text-mutedink leading-relaxed mb-6">
+            ${lang === 'en'
+              ? 'Intelligence and strategic studies are inherently interdisciplinary. The fellowship deliberately brings together candidates from varied academic backgrounds:'
+              : 'İstihbarat ve strateji çalışmaları doğası gereği disiplinler arasıdır. Fellowship Programı bu doğrultuda farklı akademik alanlardan gelen adayları bir araya getirmeyi hedefler:'}
+          </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2.5">
             ${FELLOWSHIP_DISCIPLINES.map(d => `
-              <div class="py-1.5 flex items-center gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-editorial shrink-0"></span>
-                <span class="text-[15px] text-ink">${d[lang]}</span>
+              <div class="text-[15px] text-ink flex items-baseline gap-2.5">
+                <span class="text-editorial font-serif">&mdash;</span>
+                <span>${d[lang]}</span>
               </div>
             `).join('')}
           </div>
-        </section>
+        </div>
 
-        <section class="mb-14">
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-6">
-            ${lang === 'en' ? 'Application and Selection Process' : 'Başvuru ve Seçim Süreci'}
+        <div class="mb-12">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-4">
+            ${lang === 'en' ? 'Academic Structure and Curriculum' : 'Akademik Yapı ve Eğitim Başlıkları'}
           </h2>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-8">
+          <p class="text-[15.5px] text-mutedink leading-relaxed mb-6">
+            ${lang === 'en'
+              ? 'The 12-month fellowship comprises seminars, expert talks, reading groups, case analyses, and a closing symposium organised across ten core modules:'
+              : '12 aylık program; seminerler, uzman konuşmaları, okuma grupları, vaka analizleri ve kapanış sempozyumu eşliğinde on temel başlık üzerinden yürütülmektedir:'}
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2">
+            ${CURRICULUM_MODULES.map(mod => `
+              <div class="py-2 flex items-baseline gap-3.5">
+                <span class="font-serif text-sm font-semibold text-editorial w-7 shrink-0">${mod.num}</span>
+                <span class="text-[15px] text-ink leading-snug">${mod.title[lang]}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-5">
+            ${lang === 'en' ? 'Strict Open-Source Principle' : 'Açık Kaynak İlkesi'}
+          </h2>
+          <p class="text-[15.5px] text-ink leading-relaxed">
+            ${lang === 'en'
+              ? 'As a foundational principle of the Society, all seminars, research initiatives, case analyses, and discussions conducted within the Marshal Fevzi Çakmak Fellowship rely strictly on publicly available open sources and academic literature. No classified or restricted information is ever shared or discussed.'
+              : 'Cemiyetimizin temel ilkesi gereği; Mareşal Fevzi Çakmak Fellowship Programı kapsamında gerçekleştirilen bütün seminerler, araştırmalar, vaka analizleri ve tartışmalar yalnızca kamuya açık kaynaklara ve akademik literatüre dayandırılır. Program kapsamında gizli veya sınıflandırılmış bilgi kesinlikle paylaşılmaz.'}
+          </p>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-5">
+            ${lang === 'en' ? 'Application and Selection Process' : 'Başvuru ve Değerlendirme Süreci'}
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             ${selectionStages.map(stage => `
               <div>
-                <div class="font-serif text-sm font-semibold text-editorial mb-1.5">${stage.num}</div>
+                <div class="font-serif text-xl font-semibold text-editorial mb-1.5">${stage.num}</div>
                 <h3 class="font-serif text-xl font-semibold text-ink mb-2">${stage.title}</h3>
                 <p class="text-sm text-mutedink leading-relaxed">${stage.desc}</p>
               </div>
             `).join('')}
           </div>
-        </section>
+        </div>
 
-        <section>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-6">
+        <div class="mb-12">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-4">
             ${lang === 'en' ? 'Frequently Asked Questions' : 'Sıkça Sorulan Sorular'}
           </h2>
-          <div class="border-t border-hairline">
-            ${FELLOWSHIP_FAQS.map((faq, idx) => {
+          <div class="divide-y divide-hairline">
+            ${FELLOWSHIP_FAQS.map((item, idx) => {
               const isOpen = state.openFaq === idx;
               return `
-                <div class="border-b border-hairline">
-                  <button
-                    type="button"
-                    data-faq="${idx}"
-                    class="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer group"
-                  >
-                    <span class="font-serif text-lg sm:text-xl font-semibold text-ink group-hover:text-editorial">
-                      ${faq.q[lang]}
-                    </span>
-                    <span class="text-xl text-editorial font-light shrink-0 leading-none">
-                      ${isOpen ? '&minus;' : '+'}
-                    </span>
+                <div>
+                  <button type="button" data-faq-index="${idx}" class="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer hover:text-editorial">
+                    <span class="font-serif text-xl font-semibold text-ink">${item.q[lang]}</span>
+                    <span class="text-lg text-editorial shrink-0 font-light">${isOpen ? '−' : '+'}</span>
                   </button>
-                  <div class="${isOpen ? 'block' : 'hidden'} pb-5 pr-6 text-sm sm:text-[15px] text-mutedink leading-relaxed">
-                    ${faq.a[lang]}
+                  <div class="${isOpen ? 'block pb-5 pr-8' : 'hidden'} text-sm sm:text-[15px] text-mutedink leading-relaxed">
+                    ${item.a[lang]}
                   </div>
                 </div>
               `;
             }).join('')}
           </div>
-        </section>
+        </div>
+
+        <div class="p-8 bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-ink mb-1">
+              ${lang === 'en' ? 'Applications Opening Soon' : 'Başvurular Yakında Açılıyor'}
+            </h3>
+            <p class="text-sm text-mutedink">
+              ${lang === 'en'
+                ? 'Inquiries regarding the upcoming cohort may be directed to the Society.'
+                : 'Gelecek dönem başvurularına ilişkin sorularınızı Cemiyetimize iletebilirsiniz.'}
+            </p>
+          </div>
+          <a href="#contact" data-route="contact" class="inline-flex items-center justify-center px-6 py-3 bg-navy text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-ink shrink-0">
+            ${t.nav.contact}
+          </a>
+        </div>
       `;
 
       return renderTwoColumnShell({
         sidebarGroups: getProgramsSidebarGroups(),
         activeRoute: 'fellowship',
-        breadcrumbs: [
-          { label: t.nav.ourPrograms, route: 'fellowship' },
-          { label: t.nav.fevziCakmakFellowship }
-        ],
+        breadcrumbs: [{ label: t.nav.ourPrograms, route: 'fellowship' }, { label: t.nav.fevziCakmakFellowship }],
         title: t.nav.fevziCakmakFellowship,
-        lead: null,
-        hideDivider: true,
+        lead: lang === 'en'
+          ? 'The Society for Grand Strategy’s flagship interdisciplinary programme in intelligence studies, security, and strategy—bringing together a fixed cohort of ten fellows for twelve months of rigorous open-source research and scholarly exchange.'
+          : 'Grand Strategy Cemiyeti’nin istihbarat çalışmaları, güvenlik ve strateji alanlarındaki amiral gemisi programı; on kişilik sabit bir katılımcı grubunu on iki ay boyunca açık kaynak araştırmaları ve akademik müzakere etrafında bir araya getirir.',
         contentHtml
       });
     }
@@ -2764,21 +2784,35 @@
       const t = CONTENT[lang];
 
       const contentHtml = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div class="mb-8 p-5 bg-surface flex items-center justify-between flex-wrap gap-4">
+          <div class="text-sm text-ink">
+            ${lang === 'en'
+              ? 'Cohort Composition: 10 Fixed Seats &middot; 12-Month Term'
+              : 'Dönem Yapısı: 10 Sabit Kontenjan &middot; 12 Aylık Program'}
+          </div>
+          <div class="text-xs uppercase tracking-[0.16em] text-editorial font-medium">
+            ${lang === 'en' ? 'Selected Fellows Will Be Announced Soon' : 'Dönem Katılımcıları Yakında İlan Edilecektir'}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2">
           ${COHORT_SEATS.map(seat => `
-            <article>
-              <div class="aspect-[3/4] w-full bg-surface border border-hairline flex flex-col items-center justify-center p-4 mb-3">
-                <div class="font-serif text-2xl text-ink/40 font-semibold mb-1.5">${seat.num}</div>
-                <div class="text-[10px] uppercase tracking-[0.16em] text-mutedink text-center">
-                  ${lang === 'en' ? 'Portrait Reserved' : 'Portre Alanı'}
+            <div class="py-5 border-b border-hairline flex items-start gap-4">
+              <div class="w-16 h-20 bg-surface border border-hairline shrink-0 flex items-center justify-center">
+                <span class="font-serif text-lg font-medium text-ink/40">${seat.num}</span>
+              </div>
+              <div>
+                <h2 class="font-serif text-xl font-semibold text-ink mb-1">
+                  ${lang === 'en' ? `Fellow Seat ${seat.num}` : `Fellow Kontenjanı ${seat.num}`}
+                </h2>
+                <div class="text-xs uppercase tracking-[0.12em] text-editorial font-medium mb-1">
+                  ${seat.university[lang]}
+                </div>
+                <div class="text-sm text-mutedink">
+                  ${seat.department[lang]}
                 </div>
               </div>
-              <h2 class="font-serif text-lg font-bold text-ink leading-snug mb-1">
-                ${lang === 'en' ? `Fellow ${seat.num}` : `Katılımcı ${seat.num}`}
-              </h2>
-              <div class="text-xs text-editorial font-medium leading-snug mb-0.5">${seat.university[lang]}</div>
-              <div class="text-xs text-mutedink leading-snug">${seat.department[lang]}</div>
-            </article>
+            </div>
           `).join('')}
         </div>
       `;
@@ -2793,8 +2827,8 @@
         ],
         title: t.nav.fellowshipCohort,
         lead: lang === 'en'
-          ? 'The inaugural cohort comprises ten fellows selected across diverse academic disciplines. Participant portraits and full profiles will be published upon completion of the selection process.'
-          : 'İlk dönem, farklı akademik disiplinlerden seçilecek on kişilik sabit bir katılımcı grubundan oluşacaktır. Katılımcı portreleri ve biyografileri seçim sürecinin tamamlanmasının ardından yayımlanacaktır.',
+          ? 'The inaugural cohort comprises ten interdisciplinary fellows selected from leading universities across law, political science, economics, history, philosophy, engineering, and data science.'
+          : 'Programın dönem kadrosu; hukuk, siyaset bilimi, iktisat, tarih, felsefe, mühendislik ve veri bilimi alanlarında farklı üniversitelerden seçilecek on katılımcıdan oluşmaktadır.',
         contentHtml
       });
     }
@@ -2803,90 +2837,45 @@
       const lang = state.lang;
       const t = CONTENT[lang];
 
-      const activities = lang === 'en' ? [
-        { num: '01', title: 'Seminars', desc: 'Faculty-led core sessions covering each of the ten curriculum modules, grounding fellows in foundational concepts and analytical frameworks.' },
-        { num: '02', title: 'Expert Talks', desc: 'Open-source lectures and candid dialogues with scholars, former diplomats, and subject-matter specialists sharing institutional perspective.' },
-        { num: '03', title: 'Reading Groups', desc: 'Structured close readings of classic works in intelligence history, strategic theory, statecraft, and methodology.' },
-        { num: '04', title: 'Case Analyses', desc: 'Collaborative examination of historical strategic and intelligence cases based strictly on declassified archives and open literature.' },
-        { num: '05', title: 'Closing Symposium', desc: 'A year-end academic gathering where fellows present their independent research papers to scholars, guests, and the Society community.' }
-      ] : [
-        { num: '01', title: 'Seminerler', desc: 'On müfredat modülünün her birini kapsayan, temel kavramları ve analitik çerçeveleri sistematik biçimde ele alan çekirdek akademik oturumlar.' },
-        { num: '02', title: 'Uzman Konuşmaları', desc: 'Akademisyenler, emekli diplomatlar ve alan uzmanlarıyla açık kaynak sınırları içinde yürütülen konferans ve söyleşiler.' },
-        { num: '03', title: 'Okuma Grupları', desc: 'İstihbarat tarihi, strateji teorisi, devlet yönetimi ve metodoloji alanlarındaki temel eserlerin yapılandırılmış müzakeresi.' },
-        { num: '04', title: 'Vaka Analizleri', desc: 'Yalnızca gizliliği kaldırılmış arşivlere ve açık literatüre dayalı tarihsel strateji ve istihbarat vakalarının grup çalışmasıyla incelenmesi.' },
-        { num: '05', title: 'Kapanış Sempozyumu', desc: 'Katılımcıların bağımsız araştırma çalışmalarını akademisyenler, davetliler ve Cemiyet topluluğu önünde sundukları yıl sonu sempozyumu.' }
-      ];
-
       const contentHtml = `
-        <section class="mb-14">
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-6">
-            ${lang === 'en' ? 'Curriculum Modules (I – X)' : 'Müfredat Modülleri (I – X)'}
+        <div class="mb-12">
+          <div class="text-xs uppercase tracking-[0.16em] text-editorial font-medium mb-2">
+            ${lang === 'en' ? 'CURATED BIBLIOGRAPHY' : 'SEÇKİN BİBLİYOGRAFYA'}
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-8">
+            ${lang === 'en' ? 'Reading List' : 'Okuma Listesi'}
           </h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-1">
-            ${CURRICULUM_MODULES.map(mod => `
-              <div class="py-2.5 flex items-baseline gap-4">
-                <span class="font-serif text-sm font-semibold text-editorial w-7 shrink-0">${mod.num}</span>
-                <span class="text-[15.5px] text-ink">${mod.title[lang]}</span>
-              </div>
-            `).join('')}
-          </div>
-        </section>
 
-        <section class="mb-14">
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-6">
-            ${lang === 'en' ? 'Core Programme Components' : 'Programın Temel Bileşenleri'}
-          </h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-            ${activities.map(act => `
-              <div>
-                <div class="font-serif text-sm font-semibold text-editorial mb-1">${act.num}</div>
-                <h3 class="font-serif text-xl font-semibold text-ink mb-1.5">${act.title}</h3>
-                <p class="text-sm text-mutedink leading-relaxed">${act.desc}</p>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-
-        <section>
-          <div class="mb-8 pb-4 border-b border-hairline">
-            <div class="text-xs uppercase tracking-[0.16em] text-editorial font-medium mb-1">
-              ${lang === 'en' ? 'BIBLIOGRAPHY' : 'BİBLİYOGRAFYA'}
-            </div>
-            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
-              ${lang === 'en' ? 'Reading List' : 'Okuma Listesi'}
-            </h2>
-          </div>
-
-          <div class="space-y-10">
-            ${READING_LIST.map(book => `
-              <article class="flex flex-col sm:flex-row gap-6 sm:gap-8 items-start pb-10 border-b border-hairline last:border-b-0 last:pb-0">
-                <div class="w-32 sm:w-36 aspect-[2/3] bg-surface border border-hairline shrink-0 overflow-hidden">
+          <div class="space-y-10 divide-y divide-hairline">
+            ${READING_LIST.map((book, idx) => `
+              <article class="${idx > 0 ? 'pt-10' : ''} flex flex-col sm:flex-row gap-7 items-start">
+                <div class="w-36 sm:w-40 aspect-[2/3] bg-surface border border-hairline shrink-0 overflow-hidden">
                   <img
                     src="./${book.image}"
                     alt="${book.title}"
                     class="w-full h-full object-cover block"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
-                  <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-3 text-center bg-surface">
+                  <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-4 text-center bg-surface">
                     <span class="font-serif text-xs text-mutedink leading-snug">${book.title}</span>
                   </div>
                 </div>
 
                 <div class="flex-1 min-w-0">
-                  <h3 lang="en" class="font-serif text-2xl font-semibold text-ink leading-snug mb-1">
+                  <h3 lang="en" class="font-serif text-2xl sm:text-[26px] font-semibold text-ink leading-snug mb-1.5">
                     ${book.title}
                   </h3>
-                  <div lang="en" class="text-xs uppercase tracking-[0.14em] text-editorial font-medium mb-3.5">
+                  <div lang="en" class="text-xs uppercase tracking-[0.14em] text-editorial font-medium mb-4">
                     ${book.author}
                   </div>
-                  <div class="space-y-3 text-sm sm:text-[15px] text-mutedink leading-relaxed">
-                    ${book.paragraphs[lang].map(p => `<p>${p}</p>`).join('')}
+                  <div class="space-y-3 text-[15px] text-mutedink leading-[1.72]">
+                    ${book.paragraphs[lang].map(p => `<p class="mb-0">${p}</p>`).join('')}
                   </div>
                 </div>
               </article>
             `).join('')}
           </div>
-        </section>
+        </div>
       `;
 
       return renderTwoColumnShell({
@@ -2899,88 +2888,101 @@
         ],
         title: t.nav.fellowshipContent,
         lead: lang === 'en'
-          ? 'The twelve-month fellowship follows ten structured curriculum modules delivered through seminars, expert talks, reading groups, historical case analyses, and a concluding research symposium.'
-          : 'On iki aylık Fellowship Programı; seminerler, uzman konuşmaları, okuma grupları, tarihsel vaka analizleri ve kapanış sempozyumu aracılığıyla yürütülen on yapılandırılmış müfredat modülünden oluşmaktadır.',
+          ? 'Core texts and foundational works selected for the Marshal Fevzi Çakmak Fellowship on Intelligence Studies.'
+          : 'Mareşal Fevzi Çakmak İstihbarat Çalışmaları Fellowship Programı kapsamında belirlenen temel eserler ve okuma listesi.',
         contentHtml
       });
     }
 
-    function renderResearchListView(categoryFilter = 'all') {
+    function renderResearchView(filterCategory = 'all') {
       const lang = state.lang;
       const t = CONTENT[lang];
 
-      const routeMap = {
-        all: { route: 'research', title: t.nav.allPublications },
-        'grand-strategy': { route: 'research-grand-strategy', title: t.nav.grandStrategy },
-        'strategic-briefing-reports': { route: 'research-strategic-briefings', title: t.nav.strategicBriefings },
-        'strategic-briefings': { route: 'research-briefings', title: t.nav.others }
+      const pageMeta = {
+        all: {
+          title: t.nav.allPublications,
+          route: 'research'
+        },
+        'grand-strategy': {
+          title: t.nav.grandStrategy,
+          route: 'research-grand-strategy'
+        },
+        'strategic-briefing-reports': {
+          title: t.nav.strategicBriefings,
+          route: 'research-strategic-briefings'
+        },
+        'strategic-briefings': {
+          title: t.nav.others,
+          route: 'research-briefings'
+        }
       };
-      const meta = routeMap[categoryFilter] || routeMap.all;
 
-      let filtered = PUBLICATIONS.filter(pub => {
-        const matchesCat = categoryFilter === 'all' || pub.category === categoryFilter;
-        const q = state.searchQuery.trim().toLowerCase();
-        const matchesSearch = !q ||
+      const meta = pageMeta[filterCategory] || pageMeta.all;
+      const q = (state.searchQuery || '').trim().toLowerCase();
+
+      const filtered = PUBLICATIONS.filter(pub => {
+        const matchesCat = filterCategory === 'all' || pub.category === filterCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        return (
           pub.title[lang].toLowerCase().includes(q) ||
           pub.subtitle[lang].toLowerCase().includes(q) ||
-          pub.writer.toLowerCase().includes(q);
-        return matchesCat && matchesSearch;
+          (pub.writer || '').toLowerCase().includes(q)
+        );
       });
 
       const contentHtml = `
-        <div class="mb-8">
-          <div class="relative max-w-md">
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-5 text-xs uppercase tracking-[0.14em]">
+            <a href="#research" data-route="research" class="pb-1 border-b-2 ${filterCategory === 'all' ? 'border-editorial text-ink font-medium' : 'border-transparent text-mutedink hover:text-ink'}">${t.nav.allPublications}</a>
+            <a href="#research-grand-strategy" data-route="research-grand-strategy" class="pb-1 border-b-2 ${filterCategory === 'grand-strategy' ? 'border-editorial text-ink font-medium' : 'border-transparent text-mutedink hover:text-ink'}">${t.nav.grandStrategy}</a>
+            <a href="#research-strategic-briefings" data-route="research-strategic-briefings" class="pb-1 border-b-2 ${filterCategory === 'strategic-briefing-reports' ? 'border-editorial text-ink font-medium' : 'border-transparent text-mutedink hover:text-ink'}">${t.nav.strategicBriefings}</a>
+            <a href="#research-briefings" data-route="research-briefings" class="pb-1 border-b-2 ${filterCategory === 'strategic-briefings' ? 'border-editorial text-ink font-medium' : 'border-transparent text-mutedink hover:text-ink'}">${t.nav.others}</a>
+          </div>
+          <div class="w-full sm:w-64">
             <input
               type="text"
               id="research-search-input"
               value="${state.searchQuery.replace(/"/g, '&quot;')}"
               placeholder="${lang === 'en' ? 'Search publications...' : 'Yayınlarda ara...'}"
-              class="w-full px-4 py-2.5 bg-elevated border border-hairline text-sm text-ink placeholder:text-mutedink/70 focus:outline-none focus:border-navy"
+              class="w-full px-3 py-2 text-sm bg-elevated border border-hairline focus:outline-none focus:border-ink"
             />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12">
-          ${filtered.length === 0 ? `
-            <div class="col-span-full py-12 text-center border border-hairline bg-surface">
-              <p class="font-serif text-xl text-ink mb-2">
-                ${lang === 'en' ? 'No publications found.' : 'Yayın bulunamadı.'}
-              </p>
-              <button type="button" id="reset-search-btn" class="text-xs uppercase tracking-[0.15em] text-editorial underline cursor-pointer">
-                ${lang === 'en' ? 'Reset Search' : 'Aramayı Sıfırla'}
-              </button>
-            </div>
-          ` : filtered.map(pub => `
-            <article class="flex flex-col">
-              <a href="#article/${pub.id}" data-article="${pub.id}" class="block mb-4 overflow-hidden border border-hairline bg-surface group">
-                <img
-                  src="./${pub.image}"
-                  alt="${pub.title[lang]}"
-                  class="w-full aspect-[16/10] object-cover block group-hover:scale-[1.02] transition-transform duration-300"
-                />
-              </a>
-              <div class="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.15em] text-mutedink mb-2">
-                <span class="text-editorial font-medium">${pub.type[lang]}</span>
-                <span>&middot;</span>
-                <span>${pub.categoryLabel[lang]}</span>
-                <span>&middot;</span>
-                <span>${pub.date[lang]}</span>
-              </div>
-              <h2 class="font-serif text-2xl font-semibold text-ink leading-snug mb-2">
-                <a href="#article/${pub.id}" data-article="${pub.id}" class="hover:text-editorial transition-colors">
-                  ${pub.title[lang]}
-                </a>
-              </h2>
-              <p class="text-sm text-mutedink leading-relaxed mb-3.5">
-                ${pub.subtitle[lang]}
-              </p>
-              <a href="#article/${pub.id}" data-article="${pub.id}" class="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.15em] font-medium text-navy hover:text-editorial mt-auto">
-                <span>${t.latestResearch.readArticle}</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-            </article>
-          `).join('')}
-        </div>
+        ${filtered.length === 0 ? `
+          <div class="py-12 text-center text-mutedink">
+            ${lang === 'en' ? 'No publications match your search.' : 'Aramanızla eşleşen yayın bulunamadı.'}
+          </div>
+        ` : `
+          <div class="space-y-8 divide-y divide-hairline">
+            ${filtered.map((pub, idx) => `
+              <article class="${idx > 0 ? 'pt-8' : ''}">
+                <div class="flex flex-wrap items-center gap-2.5 text-[11px] uppercase tracking-[0.15em] text-mutedink mb-2">
+                  <span class="text-editorial font-medium">${pub.categoryLabel[lang]}</span>
+                  <span>&middot;</span>
+                  <span>${pub.type[lang]}</span>
+                  <span>&middot;</span>
+                  <span>${pub.date[lang]}</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-[28px] font-semibold text-ink leading-snug mb-2.5">
+                  <a href="#article/${pub.id}" data-article="${pub.id}" class="hover:text-editorial transition-colors">
+                    ${pub.title[lang]}
+                  </a>
+                </h2>
+                <p class="text-[15px] text-mutedink leading-relaxed mb-3.5 max-w-3xl">
+                  ${pub.subtitle[lang]}
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <span class="text-xs text-mutedink">${pub.writer}</span>
+                  <a href="#article/${pub.id}" data-article="${pub.id}" class="text-xs uppercase tracking-[0.15em] font-medium text-navy hover:text-editorial">
+                    ${t.latestResearch.readArticle} &rarr;
+                  </a>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `}
       `;
 
       return renderTwoColumnShell({
@@ -2989,79 +2991,106 @@
         breadcrumbs: [{ label: t.nav.research, route: 'research' }, { label: meta.title }],
         title: meta.title,
         lead: null,
+        hideDivider: true,
         contentHtml
       });
     }
 
-    function linkifyText(text) {
-      return text.replace(/(https?:\/\/[^\s),;]+)/g, (rawUrl) => {
-        const cleanUrl = rawUrl.replace(/\.$/, '');
-        const trailing = rawUrl.endsWith('.') ? '.' : '';
-        return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-navy hover:text-editorial break-all">${cleanUrl}</a>${trailing}`;
-      });
-    }
+    function renderArticleBodyBlock(item, footnotes) {
+      function linkifyUrls(str) {
+        return str.replace(/(https?:\/\/[^\s),;]+)/g, function(url) {
+          let clean = url;
+          let trail = '';
+          while (clean.length > 0 && /[.,;:]$/.test(clean)) {
+            trail = clean.slice(-1) + trail;
+            clean = clean.slice(0, -1);
+          }
+          return `<a href="${clean}" target="_blank" rel="noopener noreferrer" class="underline decoration-hairline hover:decoration-editorial text-navy hover:text-editorial break-all">${clean}</a>${trail}`;
+        });
+      }
 
-    function formatInlineText(text) {
-      let out = text.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-ink">$1</strong>');
-      out = out.replace(/\[fn:(\d+)\]/g, '<sup class="ml-0.5 text-[0.72em] font-medium"><a href="#fn-$1" class="text-editorial hover:underline">[$1]</a></sup>');
-      return out;
-    }
+      function formatInline(str) {
+        return str
+          .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-ink">$1</strong>')
+          .replace(/\[fn:(\d+)\]/g, (match, num) => {
+            const note = footnotes.find(f => String(f.num) === String(num));
+            const titleAttr = note ? ` title="${note.text.replace(/"/g, '&quot;').replace(/<[^>]+>/g, '')}"` : '';
+            return `<sup id="fnref-${num}"><a href="#fn-${num}" class="text-editorial hover:underline font-medium px-0.5 text-[11px]"${titleAttr}>[${num}]</a></sup>`;
+          });
+      }
 
-    function renderArticleBodyBlock(item) {
       if (typeof item === 'object' && item !== null) {
         if (item.type === 'list') {
           const tag = item.ordered ? 'ol' : 'ul';
-          const cls = item.ordered ? 'list-decimal' : 'list-disc';
-          return `<${tag} class="${cls} pl-6 my-5 space-y-2.5 text-[16px] leading-[1.72] text-ink">${item.items.map(li => `<li>${formatInlineText(li)}</li>`).join('')}</${tag}>`;
+          const listCls = item.ordered ? 'list-decimal' : 'list-disc';
+          return `<${tag} class="${listCls} pl-6 my-5 space-y-2 text-[15.5px] leading-[1.72] text-ink">
+            ${item.items.map(li => `<li>${formatInline(li)}</li>`).join('')}
+          </${tag}>`;
         }
         if (item.type === 'table') {
           return `
-            <div class="my-8 overflow-x-auto">
-              ${item.caption ? `<div class="font-serif text-lg font-semibold text-ink mb-2.5">${formatInlineText(item.caption)}</div>` : ''}
-              <table class="w-full border-collapse border border-hairline text-left text-sm">
-                <thead>
-                  <tr class="bg-surface">
-                    ${item.headers.map(h => `<th class="border border-hairline px-3.5 py-2.5 font-semibold text-ink align-top">${formatInlineText(h)}</th>`).join('')}
-                  </tr>
-                </thead>
-                <tbody>
-                  ${item.rows.map(row => `
-                    <tr class="even:bg-surface/40">
-                      ${row.map(cell => `<td class="border border-hairline px-3.5 py-2.5 text-ink align-top leading-relaxed">${formatInlineText(cell)}</td>`).join('')}
+            <figure class="my-8">
+              ${item.caption ? `<figcaption class="font-serif text-lg font-semibold text-ink mb-3">${formatInline(item.caption)}</figcaption>` : ''}
+              <div class="overflow-x-auto border border-hairline">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-surface border-b border-hairline">
+                      ${item.headers.map(h => `<th class="px-4 py-3 font-semibold text-ink text-xs uppercase tracking-[0.06em] align-top">${formatInline(h)}</th>`).join('')}
                     </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-              ${item.source ? `<div class="mt-2 text-xs text-mutedink leading-relaxed">${linkifyText(formatInlineText(item.source))}</div>` : ''}
-            </div>
+                  </thead>
+                  <tbody class="divide-y divide-hairline bg-elevated">
+                    ${item.rows.map(row => `
+                      <tr>
+                        ${row.map(cell => `<td class="px-4 py-3 text-ink/90 align-top leading-relaxed">${formatInline(cell)}</td>`).join('')}
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+              ${item.source ? `<div class="pt-2 text-xs text-mutedink leading-relaxed">${linkifyUrls(formatInline(item.source))}</div>` : ''}
+            </figure>
           `;
         }
       }
-      const p = String(item);
-      if (p.startsWith('#### ')) {
-        return `<h4 class="font-serif text-xl sm:text-2xl font-semibold text-ink mt-8 mb-3">${formatInlineText(p.slice(5))}</h4>`;
+
+      const text = String(item);
+      if (text.startsWith('#### ')) {
+        return `<h4 class="font-serif text-xl sm:text-[22px] font-semibold text-ink mt-8 mb-3">${formatInline(text.slice(5))}</h4>`;
       }
-      if (p.startsWith('### ')) {
-        return `<h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-ink mt-10 mb-4">${formatInlineText(p.slice(4))}</h3>`;
+      if (text.startsWith('### ')) {
+        return `<h3 class="font-serif text-2xl sm:text-[26px] font-semibold text-ink mt-10 mb-4 pb-2 border-b border-hairline">${formatInline(text.slice(4))}</h3>`;
       }
-      if (p.startsWith('**') && p.endsWith('**') && p.indexOf('**', 2) === p.length - 2) {
-        return `<p class="font-semibold text-ink mt-6 mb-2">${formatInlineText(p.slice(2, -2))}</p>`;
+      if (text.startsWith('**') && text.endsWith('**') && text.indexOf('**', 2) === text.length - 2) {
+        return `<p class="font-serif text-lg font-semibold text-ink mt-6 mb-2">${text.slice(2, -2)}</p>`;
       }
-      return `<p>${formatInlineText(p)}</p>`;
+      return `<p>${formatInline(text)}</p>`;
     }
 
-    function renderArticleDetailView(articleId) {
+    function renderArticleView(articleId) {
       const lang = state.lang;
       const t = CONTENT[lang];
       const pub = PUBLICATIONS.find(p => p.id === articleId) || PUBLICATIONS[0];
-
+      const related = PUBLICATIONS.filter(p => p.id !== pub.id);
+      const footnotes = (pub.footnotes && pub.footnotes[lang]) ? pub.footnotes[lang] : [];
       const backRoute = pub.category === 'grand-strategy'
         ? 'research-grand-strategy'
         : (pub.category === 'strategic-briefing-reports' ? 'research-strategic-briefings' : 'research-briefings');
 
+      function formatFootnoteText(str) {
+        return str.replace(/(https?:\/\/[^\s),;]+)/g, function(url) {
+          let clean = url;
+          let trail = '';
+          while (clean.length > 0 && /[.,;:]$/.test(clean)) {
+            trail = clean.slice(-1) + trail;
+            clean = clean.slice(0, -1);
+          }
+          return `<a href="${clean}" target="_blank" rel="noopener noreferrer" class="underline decoration-hairline hover:decoration-editorial text-navy hover:text-editorial break-all">${clean}</a>${trail}`;
+        });
+      }
+
       return `
-        <article class="bg-canvas py-12 sm:py-16 lg:py-20">
-          <div class="max-w-4xl mx-auto px-5 sm:px-8">
+        <div class="bg-canvas py-12 sm:py-16 lg:py-20">
+          <div class="max-w-3xl mx-auto px-5 sm:px-8">
             <nav aria-label="Breadcrumb" class="mb-6">
               <ol class="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-mutedink">
                 <li><a href="#home" data-route="home" class="hover:text-ink">${t.shortCode}</a></li>
@@ -3072,69 +3101,86 @@
               </ol>
             </nav>
 
-            <div class="flex flex-wrap items-center gap-2.5 text-xs uppercase tracking-[0.15em] text-mutedink mb-4">
-              <span class="text-editorial font-medium">${pub.type[lang]}</span>
-              <span>&middot;</span>
-              <span>${pub.categoryLabel[lang]}</span>
-              <span>&middot;</span>
-              <span>${pub.date[lang]}</span>
-            </div>
+            <header class="mb-9 pb-7 border-b border-hairline">
+              <div class="flex flex-wrap items-center gap-2.5 text-[11px] uppercase tracking-[0.16em] text-mutedink mb-4">
+                <span class="text-editorial font-medium">${pub.categoryLabel[lang]}</span>
+                <span>&middot;</span>
+                <span>${pub.type[lang]}</span>
+                <span>&middot;</span>
+                <span>${pub.date[lang]}</span>
+              </div>
+              <h1 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-semibold text-ink leading-[1.15] mb-5">
+                ${pub.title[lang]}
+              </h1>
+              <p class="font-serif italic text-xl sm:text-[22px] text-mutedink leading-relaxed mb-6">
+                ${pub.subtitle[lang]}
+              </p>
+              <div class="text-xs uppercase tracking-[0.14em] text-mutedink">
+                ${pub.writer}
+              </div>
+            </header>
 
-            <h1 class="font-serif text-3xl sm:text-4xl lg:text-[46px] font-semibold text-ink leading-[1.15] mb-5">
-              ${pub.title[lang]}
-            </h1>
-
-            <p class="text-lg sm:text-[19px] text-mutedink leading-relaxed mb-6">
-              ${pub.subtitle[lang]}
-            </p>
-
-            <div class="text-xs uppercase tracking-[0.14em] text-ink font-medium pb-7 mb-8 border-b border-hairline">
-              ${pub.writer}
-            </div>
-
-            <figure class="mb-10">
-              <div class="overflow-hidden border border-hairline bg-surface">
+            ${pub.image ? `
+              <figure class="mb-10">
                 <img
                   src="./${pub.image}"
                   alt="${pub.title[lang]}"
-                  class="w-full h-auto block"
+                  class="w-full h-auto block border border-hairline"
                 />
-              </div>
-              <figcaption class="pt-2.5 text-xs text-mutedink leading-relaxed">
-                ${pub.imageCaption[lang]}
-              </figcaption>
-            </figure>
+                ${pub.imageCaption ? `
+                  <figcaption class="pt-2.5 text-xs text-mutedink leading-relaxed">
+                    ${pub.imageCaption[lang]}
+                  </figcaption>
+                ` : ''}
+              </figure>
+            ` : ''}
 
-            <div class="prose-editorial text-[16.5px] leading-[1.82]">
-              ${pub.body[lang].map(renderArticleBodyBlock).join('')}
+            <div class="prose-editorial mb-12">
+              ${pub.body[lang].map(block => renderArticleBodyBlock(block, footnotes)).join('')}
             </div>
 
-            ${pub.footnotes && pub.footnotes[lang] && pub.footnotes[lang].length ? `
-              <section class="mt-12 pt-8 border-t border-hairline">
-                <h3 class="font-serif text-xl font-semibold text-ink mb-4">
-                  ${lang === 'en' ? 'Footnotes' : 'Dipnotlar'}
-                </h3>
-                <ol class="space-y-2.5 text-xs text-mutedink leading-relaxed">
-                  ${pub.footnotes[lang].map(fn => `
-                    <li id="fn-${fn.num}" class="flex items-start gap-2.5">
-                      <span class="font-semibold text-editorial shrink-0">[${fn.num}]</span>
-                      <span>${linkifyText(fn.text)}</span>
+            ${footnotes.length > 0 ? `
+              <section class="pt-8 mt-10 border-t border-hairline mb-12">
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink mb-5">
+                  ${lang === 'en' ? 'Notes & References' : 'Dipnotlar ve Kaynakça'}
+                </h2>
+                <ol class="space-y-3 text-xs sm:text-[13px] text-mutedink leading-relaxed">
+                  ${footnotes.map(fn => `
+                    <li id="fn-${fn.num}" class="flex items-start gap-2.5 scroll-mt-28">
+                      <a href="#fnref-${fn.num}" class="text-editorial font-medium shrink-0 hover:underline">[${fn.num}]</a>
+                      <span class="min-w-0 break-words">${formatFootnoteText(fn.text)}</span>
                     </li>
                   `).join('')}
                 </ol>
               </section>
             ` : ''}
 
-            <div class="mt-14 pt-8 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+            <div class="pt-8 border-t border-hairline flex flex-wrap items-center justify-between gap-4 mb-14">
               <a href="#${backRoute}" data-route="${backRoute}" class="text-xs uppercase tracking-[0.16em] font-medium text-navy hover:text-editorial">
                 &larr; ${t.common.backToResearch}
               </a>
-              <button type="button" onclick="window.print()" class="text-xs uppercase tracking-[0.16em] font-medium text-mutedink hover:text-ink cursor-pointer">
+              <button type="button" onclick="window.print()" class="px-5 py-2.5 border border-ink/25 text-xs uppercase tracking-[0.15em] text-ink hover:bg-surface cursor-pointer">
                 ${t.common.printPdf}
               </button>
             </div>
+
+            ${related.length > 0 ? `
+              <section class="pt-8 border-t border-hairline">
+                <h2 class="font-serif text-2xl font-semibold text-ink mb-6">${t.common.relatedPublications}</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  ${related.map(rel => `
+                    <article>
+                      <div class="text-[11px] uppercase tracking-[0.15em] text-editorial font-medium mb-1.5">${rel.categoryLabel[lang]}</div>
+                      <h3 class="font-serif text-xl font-semibold text-ink leading-snug">
+                        <a href="#article/${rel.id}" data-article="${rel.id}" class="hover:text-editorial">${rel.title[lang]}</a>
+                      </h3>
+                    </article>
+                  `).join('')}
+                </div>
+              </section>
+            ` : ''}
           </div>
-        </article>
+        </div>
       `;
     }
 
@@ -3142,113 +3188,132 @@
       const lang = state.lang;
       const t = CONTENT[lang];
 
+      const contentHtml = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+          <div class="md:col-span-5 space-y-6">
+            <div>
+              <div class="text-xs uppercase tracking-[0.16em] text-editorial font-medium mb-2">
+                ${lang === 'en' ? 'Contact' : 'İletişim'}
+              </div>
+              <h2 class="font-serif text-2xl font-semibold text-ink mb-2">
+                ${t.institutionName}
+              </h2>
+              <p class="text-[15.5px] text-mutedink leading-relaxed">
+                ${lang === 'en'
+                  ? 'You may reach the Society directly via email regarding membership, the fellowship programme, research publications, and institutional correspondence.'
+                  : 'Üyelik, Fellowship Programı, araştırma yayınları ve kurumsal yazışmalar için Cemiyetimize doğrudan e-posta yoluyla ulaşabilirsiniz.'}
+              </p>
+            </div>
+
+            <div class="pt-2 space-y-1.5 text-[15.5px]">
+              <div class="text-xs uppercase tracking-[0.15em] text-mutedink">
+                ${lang === 'en' ? 'Email' : 'E-posta'}
+              </div>
+              <a href="mailto:grandstrategy@gmail.com" class="font-medium text-navy hover:text-editorial underline underline-offset-4">
+                grandstrategy@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-7">
+            <form id="contact-form" class="space-y-5">
+              <div>
+                <label for="c-name" class="block text-xs uppercase tracking-[0.14em] text-mutedink mb-1.5">
+                  ${lang === 'en' ? 'Full Name' : 'Ad Soyad'}
+                </label>
+                <input id="c-name" name="name" type="text" required class="w-full px-3.5 py-2.5 bg-elevated border border-hairline text-sm focus:outline-none focus:border-ink" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="c-email" class="block text-xs uppercase tracking-[0.14em] text-mutedink mb-1.5">
+                    ${lang === 'en' ? 'Email Address' : 'E-posta Adresi'}
+                  </label>
+                  <input id="c-email" name="email" type="email" required class="w-full px-3.5 py-2.5 bg-elevated border border-hairline text-sm focus:outline-none focus:border-ink" />
+                </div>
+                <div>
+                  <label for="c-subject" class="block text-xs uppercase tracking-[0.14em] text-mutedink mb-1.5">
+                    ${lang === 'en' ? 'Subject' : 'Konu'}
+                  </label>
+                  <input id="c-subject" name="subject" type="text" required class="w-full px-3.5 py-2.5 bg-elevated border border-hairline text-sm focus:outline-none focus:border-ink" />
+                </div>
+              </div>
+
+              <div>
+                <label for="c-message" class="block text-xs uppercase tracking-[0.14em] text-mutedink mb-1.5">
+                  ${lang === 'en' ? 'Message' : 'Mesajınız'}
+                </label>
+                <textarea id="c-message" name="message" rows="5" required class="w-full px-3.5 py-2.5 bg-elevated border border-hairline text-sm focus:outline-none focus:border-ink"></textarea>
+              </div>
+
+              <button type="submit" class="px-7 py-3.5 bg-navy text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-ink cursor-pointer">
+                ${lang === 'en' ? 'Send Message' : 'Mesaj Gönder'}
+              </button>
+
+              <div id="contact-success" class="hidden p-4 bg-surface border border-hairline text-sm text-ink">
+                ${lang === 'en'
+                  ? 'Your email client has been prepared with your message addressed to grandstrategy@gmail.com.'
+                  : 'Mesajınız grandstrategy@gmail.com adresine gönderilmek üzere e-posta uygulamanızda hazırlanmıştır.'}
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+
       return `
-        <div class="bg-canvas py-16 sm:py-24">
-          <div class="max-w-3xl mx-auto px-5 sm:px-8">
-            <nav aria-label="Breadcrumb" class="mb-4">
-              <ol class="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-mutedink">
+        <div class="bg-canvas py-12 sm:py-16 lg:py-20">
+          <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <nav aria-label="Breadcrumb" class="mb-3">
+              <ol class="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-mutedink">
                 <li><a href="#home" data-route="home" class="hover:text-ink">${t.shortCode}</a></li>
                 <li class="text-mutedink/50">/</li>
-                <li class="text-ink font-medium">${t.nav.contact}</li>
+                <li><span class="text-ink font-medium">${t.nav.contact}</span></li>
               </ol>
             </nav>
-
-            <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-ink leading-[1.12] mb-6">
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-ink leading-[1.15] mb-10 pb-7 border-b border-hairline">
               ${t.nav.contact}
             </h1>
-
-            <p class="text-base sm:text-lg text-mutedink leading-relaxed mb-12 pb-8 border-b border-hairline">
-              ${lang === 'en'
-                ? 'For academic inquiries, programme correspondence, speaking invitations, and institutional collaboration, please contact the Society through the channels below.'
-                : 'Akademik talepler, program yazışmaları, davetler ve kurumsal iş birliği başvuruları için aşağıdaki iletişim kanallarından Cemiyetimize ulaşabilirsiniz.'}
-            </p>
-
-            <div class="space-y-8">
-              <div>
-                <div class="text-xs uppercase tracking-[0.16em] text-editorial font-medium mb-1.5">
-                  ${lang === 'en' ? 'E-Mail' : 'E-Posta'}
-                </div>
-                <a href="mailto:grandstrategycemiyeti@gmail.com" class="font-serif text-2xl sm:text-3xl text-ink hover:text-editorial transition-colors">
-                  grandstrategycemiyeti@gmail.com
-                </a>
-              </div>
-
-              <div>
-                <div class="text-xs uppercase tracking-[0.16em] text-editorial font-medium mb-1.5">
-                  ${lang === 'en' ? 'Location' : 'Konum'}
-                </div>
-                <div class="font-serif text-2xl sm:text-3xl text-ink">
-                  Ankara, Türkiye
-                </div>
-              </div>
-
-              <div>
-                <div class="text-xs uppercase tracking-[0.16em] text-editorial font-medium mb-3">
-                  ${lang === 'en' ? 'Social Media' : 'Sosyal Medya'}
-                </div>
-                <div class="flex flex-wrap items-center gap-6">
-                  <a href="https://www.instagram.com/grandstrategycemiyeti/" target="_blank" rel="noopener noreferrer" class="text-sm uppercase tracking-[0.15em] font-medium text-navy hover:text-editorial underline underline-offset-4">
-                    Instagram &rarr;
-                  </a>
-                  <a href="https://x.com/gs_cemiyeti" target="_blank" rel="noopener noreferrer" class="text-sm uppercase tracking-[0.15em] font-medium text-navy hover:text-editorial underline underline-offset-4">
-                    X (Twitter) &rarr;
-                  </a>
-                  <a href="https://www.linkedin.com/company/society-for-grand-strategy/?viewAsMember=true" target="_blank" rel="noopener noreferrer" class="text-sm uppercase tracking-[0.15em] font-medium text-navy hover:text-editorial underline underline-offset-4">
-                    LinkedIn &rarr;
-                  </a>
-                </div>
-              </div>
-            </div>
+            ${contentHtml}
           </div>
         </div>
       `;
     }
 
-    function renderHeaderAndFooter() {
-      const lang = state.lang;
-      const t = CONTENT[lang];
+    function renderNavigation() {
+      const items = getNavMenuItems();
 
-      const headerLogoSlot = document.getElementById('header-logo-slot');
-      const footerLogoSlot = document.getElementById('footer-logo-slot');
-      if (headerLogoSlot) headerLogoSlot.innerHTML = renderLogoSvg(66);
-      if (footerLogoSlot) footerLogoSlot.innerHTML = renderLogoSvg(62);
+      document.getElementById('header-logo-slot').innerHTML = renderLogoSvg(64);
+      document.getElementById('footer-logo-slot').innerHTML = renderLogoSvg(56);
 
-      document.getElementById('lang-btn-en').className = lang === 'en' ? 'py-1 text-navy font-semibold underline underline-offset-4 cursor-pointer' : 'py-1 text-mutedink hover:text-ink cursor-pointer';
-      document.getElementById('lang-btn-tr').className = lang === 'tr' ? 'py-1 text-navy font-semibold underline underline-offset-4 cursor-pointer' : 'py-1 text-mutedink hover:text-ink cursor-pointer';
-      document.getElementById('mobile-lang-en').className = lang === 'en' ? 'py-1 text-navy font-semibold underline underline-offset-4' : 'py-1 text-mutedink';
-      document.getElementById('mobile-lang-tr').className = lang === 'tr' ? 'py-1 text-navy font-semibold underline underline-offset-4' : 'py-1 text-mutedink';
-
-      const menuItems = getNavMenuItems();
-      const desktopNav = document.getElementById('desktop-nav-items');
-      desktopNav.innerHTML = menuItems.map(item => {
+      document.getElementById('desktop-nav-items').innerHTML = items.map(item => {
         const isActive = item.activeRoutes.includes(state.route);
         if (!item.children) {
           return `
-            <a href="#${item.route}" data-route="${item.route}" class="text-[13px] tracking-[0.04em] font-medium whitespace-nowrap py-2 transition-colors ${isActive ? 'text-editorial' : 'text-ink hover:text-editorial'}">
+            <a href="#${item.route}" data-route="${item.route}" class="text-[12.5px] uppercase tracking-[0.14em] font-medium whitespace-nowrap transition-colors ${isActive ? 'text-editorial' : 'text-ink/85 hover:text-editorial'}">
               ${item.label}
             </a>
           `;
         }
         return `
-          <div class="nav-dropdown-wrapper py-2">
-            <a href="#${item.route}" data-route="${item.route}" class="inline-flex items-center gap-1.5 text-[13px] tracking-[0.04em] font-medium whitespace-nowrap transition-colors ${isActive ? 'text-editorial' : 'text-ink hover:text-editorial'}">
+          <div class="nav-dropdown-wrapper">
+            <a href="#${item.route}" data-route="${item.route}" class="inline-flex items-center gap-1.5 text-[12.5px] uppercase tracking-[0.14em] font-medium whitespace-nowrap py-2 transition-colors ${isActive ? 'text-editorial' : 'text-ink/85 hover:text-editorial'}">
               <span>${item.label}</span>
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-60">
-                <polyline points="6 9 12 15 18 9"></polyline>
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" class="opacity-60">
+                <path d="M2.5 4.5L6 8L9.5 4.5" />
               </svg>
             </a>
             <div class="nav-dropdown-panel">
               ${item.children.map(child => {
-                if (child.subchildren && child.subchildren.length) {
+                if (child.children) {
                   return `
                     <div class="nav-subdropdown-wrapper">
-                      <a href="#${child.route}" data-route="${child.route}" class="flex items-center justify-between gap-3 px-4 py-2.5 text-[13px] text-ink hover:bg-surface hover:text-editorial transition-colors leading-snug">
+                      <a href="#${child.route}" data-route="${child.route}" class="flex items-center justify-between gap-3 px-4 py-2.5 text-[13.5px] text-ink/90 hover:bg-surface hover:text-editorial leading-snug">
                         <span>${child.label}</span>
-                        <span class="text-xs opacity-60 shrink-0">&rsaquo;</span>
+                        <span class="text-xs opacity-60">&rsaquo;</span>
                       </a>
                       <div class="nav-subdropdown-panel">
-                        ${child.subchildren.map(sub => `
-                          <a href="#${sub.route}" data-route="${sub.route}" class="block px-4 py-2 text-[13px] text-ink hover:bg-surface hover:text-editorial transition-colors">
+                        ${child.children.map(sub => `
+                          <a href="#${sub.route}" data-route="${sub.route}" class="block px-4 py-2 text-[13px] text-ink/90 hover:bg-surface hover:text-editorial leading-snug">
                             ${sub.label}
                           </a>
                         `).join('')}
@@ -3257,7 +3322,7 @@
                   `;
                 }
                 return `
-                  <a href="#${child.route}" data-route="${child.route}" class="block px-4 py-2 text-[13px] text-ink hover:bg-surface hover:text-editorial transition-colors leading-snug">
+                  <a href="#${child.route}" data-route="${child.route}" class="block px-4 py-2.5 text-[13.5px] text-ink/90 hover:bg-surface hover:text-editorial leading-snug">
                     ${child.label}
                   </a>
                 `;
@@ -3267,23 +3332,22 @@
         `;
       }).join('');
 
-      const mobileNav = document.getElementById('mobile-nav-items');
-      mobileNav.innerHTML = menuItems.map(item => `
-        <div class="border-b border-hairline pb-3 last:border-b-0 last:pb-0">
-          <a href="#${item.route}" data-route="${item.route}" class="block text-sm font-medium text-ink py-1">
+      document.getElementById('mobile-nav-items').innerHTML = items.map(item => `
+        <div class="border-b border-hairline pb-3 last:border-b-0">
+          <a href="#${item.route}" data-route="${item.route}" class="block text-sm uppercase tracking-[0.14em] font-semibold text-ink py-1">
             ${item.label}
           </a>
           ${item.children ? `
             <div class="pl-3 mt-1 space-y-1">
-              ${item.children.map(c => `
-                <a href="#${c.route}" data-route="${c.route}" class="block text-[13px] text-mutedink hover:text-ink py-0.5 leading-snug">
-                  ${c.label}
+              ${item.children.map(child => `
+                <a href="#${child.route}" data-route="${child.route}" class="block text-sm text-mutedink hover:text-editorial py-1 leading-snug">
+                  ${child.label}
                 </a>
-                ${c.subchildren ? `
-                  <div class="pl-3 space-y-0.5 border-l border-hairline ml-1">
-                    ${c.subchildren.map(sc => `
-                      <a href="#${sc.route}" data-route="${sc.route}" class="block text-[12.5px] text-mutedink/90 hover:text-ink py-0.5">
-                        ${sc.label}
+                ${child.children ? `
+                  <div class="pl-3 space-y-1">
+                    ${child.children.map(sub => `
+                      <a href="#${sub.route}" data-route="${sub.route}" class="block text-[13px] text-mutedink/80 hover:text-editorial py-0.5 leading-snug">
+                        &mdash; ${sub.label}
                       </a>
                     `).join('')}
                   </div>
@@ -3294,112 +3358,97 @@
         </div>
       `).join('');
 
+      const enCls = state.lang === 'en' ? 'text-ink font-semibold underline underline-offset-4 decoration-editorial' : 'text-mutedink hover:text-ink';
+      const trCls = state.lang === 'tr' ? 'text-ink font-semibold underline underline-offset-4 decoration-editorial' : 'text-mutedink hover:text-ink';
+      ['lang-btn-en', 'mobile-lang-en'].forEach(id => { document.getElementById(id).className = `py-1 cursor-pointer transition-colors ${enCls}`; });
+      ['lang-btn-tr', 'mobile-lang-tr'].forEach(id => { document.getElementById(id).className = `py-1 cursor-pointer transition-colors ${trCls}`; });
+    }
+
+    function renderFooter() {
+      const t = CONTENT[state.lang];
       document.getElementById('footer-description').textContent = t.footer.description;
       document.getElementById('footer-copyright').textContent = t.footer.copyright;
       document.getElementById('footer-privacy-btn').textContent = t.footer.privacy;
       document.getElementById('footer-terms-btn').textContent = t.footer.terms;
-      document.getElementById('legal-modal-close').textContent = t.common.close;
 
-      const footerCols = document.getElementById('footer-nav-columns');
-      footerCols.innerHTML = `
+      const cols = [
+        {
+          heading: t.nav.aboutUs,
+          links: [
+            { label: t.nav.aboutSgs, route: 'about' },
+            { label: t.nav.ourVision, route: 'vision' },
+            { label: t.nav.ourMission, route: 'mission' },
+            { label: t.nav.foundingCharter, route: 'founding-charter' },
+            { label: t.nav.codeOfConduct, route: 'code-of-conduct' },
+            { label: t.nav.academicEthics, route: 'academic-ethics' },
+            // { label: t.nav.founders, route: 'founders' },
+            // { label: t.nav.academicBoard, route: 'academic-board' }
+          ]
+        },
+        {
+          heading: t.nav.ourPrograms,
+          links: [
+            { label: t.nav.fevziCakmakFellowship, route: 'fellowship' },
+            { label: t.nav.fellowshipContent, route: 'fellowship-content' }
+          ]
+        },
+        {
+          heading: t.nav.research,
+          links: [
+            { label: t.nav.allPublications, route: 'research' },
+            { label: t.nav.grandStrategy, route: 'research-grand-strategy' },
+            { label: t.nav.strategicBriefings, route: 'research-strategic-briefings' },
+            { label: t.nav.others, route: 'research-briefings' },
+            { label: t.nav.contact, route: 'contact' },
+            { label: 'grandstrategy@gmail.com', href: 'mailto:grandstrategy@gmail.com' }
+          ]
+        }
+      ];
+
+      document.getElementById('footer-nav-columns').innerHTML = cols.map(col => `
         <div>
-          <div class="text-xs uppercase tracking-[0.15em] font-semibold text-ink mb-4">${t.nav.aboutUs}</div>
-          <ul class="space-y-2 text-sm text-mutedink">
-            <li><a href="#about" data-route="about" class="hover:text-ink">${t.nav.aboutSgs}</a></li>
-            <li><a href="#vision" data-route="vision" class="hover:text-ink">${t.nav.ourVision}</a></li>
-            <li><a href="#mission" data-route="mission" class="hover:text-ink">${t.nav.ourMission}</a></li>
-            <li><a href="#founding-charter" data-route="founding-charter" class="hover:text-ink">${t.nav.foundingCharter}</a></li>
-            <li><a href="#code-of-conduct" data-route="code-of-conduct" class="hover:text-ink">${t.nav.codeOfConduct}</a></li>
-            <li><a href="#academic-ethics" data-route="academic-ethics" class="hover:text-ink">${t.nav.academicEthics}</a></li>
+          <div class="text-xs uppercase tracking-[0.15em] font-semibold text-ink mb-4">${col.heading}</div>
+          <ul class="space-y-2 text-sm">
+            ${col.links.map(link => `
+              <li>
+                ${link.href
+                  ? `<a href="${link.href}" class="text-navy hover:text-editorial underline underline-offset-4">${link.label}</a>`
+                  : `<a href="#${link.route}" data-route="${link.route}" class="text-mutedink hover:text-ink">${link.label}</a>`
+                }
+              </li>
+            `).join('')}
           </ul>
         </div>
-        <div>
-          <div class="text-xs uppercase tracking-[0.15em] font-semibold text-ink mb-4">${t.nav.ourPrograms} &amp; ${t.nav.research}</div>
-          <ul class="space-y-2 text-sm text-mutedink">
-            <li><a href="#fellowship" data-route="fellowship" class="hover:text-ink">${t.nav.fevziCakmakFellowship}</a></li>
-            <li><a href="#fellowship-content" data-route="fellowship-content" class="hover:text-ink">${t.nav.fellowshipContent}</a></li>
-            <li><a href="#research" data-route="research" class="hover:text-ink">${t.nav.allPublications}</a></li>
-            <li><a href="#research-grand-strategy" data-route="research-grand-strategy" class="hover:text-ink">${t.nav.grandStrategy}</a></li>
-            <li><a href="#research-strategic-briefings" data-route="research-strategic-briefings" class="hover:text-ink">${t.nav.strategicBriefings}</a></li>
-            <li><a href="#research-briefings" data-route="research-briefings" class="hover:text-ink">${t.nav.others}</a></li>
-          </ul>
-        </div>
-        <div>
-          <div class="text-xs uppercase tracking-[0.15em] font-semibold text-ink mb-4">${t.nav.contact}</div>
-          <ul class="space-y-2 text-sm text-mutedink">
-            <li><a href="mailto:grandstrategycemiyeti@gmail.com" class="hover:text-ink break-all">grandstrategycemiyeti@gmail.com</a></li>
-            <li>Ankara, Türkiye</li>
-            <li class="pt-2 flex flex-wrap gap-4 text-xs uppercase tracking-[0.12em]">
-              <a href="https://www.instagram.com/grandstrategycemiyeti/" target="_blank" rel="noopener noreferrer" class="hover:text-ink">Instagram</a>
-              <a href="https://x.com/gs_cemiyeti" target="_blank" rel="noopener noreferrer" class="hover:text-ink">X</a>
-              <a href="https://www.linkedin.com/company/society-for-grand-strategy/?viewAsMember=true" target="_blank" rel="noopener noreferrer" class="hover:text-ink">LinkedIn</a>
-            </li>
-          </ul>
-        </div>
-      `;
+      `).join('');
     }
 
     function renderApp() {
       document.documentElement.lang = state.lang;
-      renderHeaderAndFooter();
+      renderNavigation();
+      renderFooter();
 
       const main = document.getElementById('app-main');
       switch (state.route) {
-        case 'home':
-          main.innerHTML = renderHomeView();
-          break;
-        case 'about':
-          main.innerHTML = renderAboutView();
-          break;
-        case 'vision':
-          main.innerHTML = renderVisionView();
-          break;
-        case 'mission':
-          main.innerHTML = renderMissionView();
-          break;
-        case 'founding-charter':
-        case 'code-of-conduct':
-        case 'academic-ethics':
-          main.innerHTML = renderGovernanceDocView(state.route);
-          break;
-        case 'founders':
-          main.innerHTML = renderFoundersView();
-          break;
-        case 'academic-board':
-          main.innerHTML = renderAcademicBoardView();
-          break;
-        case 'fellowship':
-          main.innerHTML = renderFellowshipView();
-          break;
-        case 'fellowship-content':
-          main.innerHTML = renderFellowshipContentView();
-          break;
-        case 'research':
-          main.innerHTML = renderResearchListView('all');
-          break;
-        case 'research-grand-strategy':
-          main.innerHTML = renderResearchListView('grand-strategy');
-          break;
-        case 'research-strategic-briefings':
-          main.innerHTML = renderResearchListView('strategic-briefing-reports');
-          break;
-        case 'research-briefings':
-          main.innerHTML = renderResearchListView('strategic-briefings');
-          break;
-        case 'article':
-          main.innerHTML = renderArticleDetailView(state.articleId);
-          break;
-        case 'contact':
-          main.innerHTML = renderContactView();
-          break;
-        default:
-          main.innerHTML = renderHomeView();
+        case 'home': main.innerHTML = renderHomeView(); break;
+        case 'about': main.innerHTML = renderAboutView(); break;
+        case 'vision': main.innerHTML = renderVisionView(); break;
+        case 'mission': main.innerHTML = renderMissionView(); break;
+        case 'founding-charter': main.innerHTML = renderGovernanceDocView('founding-charter'); break;
+        case 'code-of-conduct': main.innerHTML = renderGovernanceDocView('code-of-conduct'); break;
+        case 'academic-ethics': main.innerHTML = renderGovernanceDocView('academic-ethics'); break;
+        // case 'founders': main.innerHTML = renderFoundersView(); break;
+        // case 'academic-board': main.innerHTML = renderAcademicBoardView(); break;
+        case 'fellowship': main.innerHTML = renderFellowshipView(); break;
+        case 'fellowship-content': main.innerHTML = renderFellowshipContentView(); break;
+        case 'research': main.innerHTML = renderResearchView('all'); break;
+        case 'research-grand-strategy': main.innerHTML = renderResearchView('grand-strategy'); break;
+        case 'research-strategic-briefings': main.innerHTML = renderResearchView('strategic-briefing-reports'); break;
+        case 'research-briefings': main.innerHTML = renderResearchView('strategic-briefings'); break;
+        case 'article': main.innerHTML = renderArticleView(state.articleId); break;
+        case 'contact': main.innerHTML = renderContactView(); break;
+        default: main.innerHTML = renderHomeView();
       }
 
-      bindDynamicEvents();
-    }
-
-    function bindDynamicEvents() {
       const searchInput = document.getElementById('research-search-input');
       if (searchInput) {
         searchInput.addEventListener('input', (e) => {
@@ -3414,55 +3463,55 @@
         });
       }
 
-      const resetBtn = document.getElementById('reset-search-btn');
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          state.searchQuery = '';
-          renderApp();
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('c-name').value.trim();
+          const email = document.getElementById('c-email').value.trim();
+          const subject = document.getElementById('c-subject').value.trim();
+          const message = document.getElementById('c-message').value.trim();
+          const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+          window.location.href = `mailto:grandstrategy@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          document.getElementById('contact-success').classList.remove('hidden');
         });
       }
-
-      document.querySelectorAll('[data-faq]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.getAttribute('data-faq'));
-          state.openFaq = state.openFaq === idx ? -1 : idx;
-          renderApp();
-        });
-      });
     }
 
-    function openLegalModal(type) {
+    function openLegalModal(kind) {
       const lang = state.lang;
       const modal = document.getElementById('legal-modal');
-      const title = document.getElementById('legal-modal-title');
-      const body = document.getElementById('legal-modal-body');
+      const titleEl = document.getElementById('legal-modal-title');
+      const bodyEl = document.getElementById('legal-modal-body');
+      const closeBtn = document.getElementById('legal-modal-close');
+      closeBtn.textContent = CONTENT[lang].common.close;
 
-      if (type === 'privacy') {
-        title.textContent = CONTENT[lang].footer.privacy;
-        body.innerHTML = lang === 'en'
-          ? '<p>The Society for Grand Strategy collects no personal tracking data through this website. Correspondence sent to grandstrategycemiyeti@gmail.com is used solely to respond to academic and programme inquiries.</p>'
-          : '<p>Grand Strategy Cemiyeti bu internet sitesi üzerinden kişisel takip verisi toplamamaktadır. grandstrategycemiyeti@gmail.com adresine iletilen yazışmalar yalnızca akademik ve program başvurularına yanıt vermek amacıyla kullanılır.</p>';
+      if (kind === 'privacy') {
+        titleEl.textContent = CONTENT[lang].footer.privacy;
+        bodyEl.innerHTML = lang === 'en'
+          ? `<p>The Society for Grand Strategy respects visitor privacy and collects no unnecessary personal data. Information voluntarily submitted via email to grandstrategy@gmail.com is used solely to respond to correspondence.</p>`
+          : `<p>Grand Strategy Cemiyeti ziyaretçi gizliliğine saygı gösterir ve gereksiz kişisel veri toplamaz. grandstrategy@gmail.com adresine e-posta ile iletilen bilgiler yalnızca ilgili yazışmaya yanıt vermek amacıyla kullanılır.</p>`;
       } else {
-        title.textContent = CONTENT[lang].footer.terms;
-        body.innerHTML = lang === 'en'
-          ? '<p>All texts, research frameworks, and institutional materials published by the Society for Grand Strategy may be cited with proper scholarly attribution. Reproduction for commercial purposes without written consent is prohibited.</p>'
-          : '<p>Grand Strategy Cemiyeti tarafından yayımlanan tüm metinler, araştırma içerikleri ve kurumsal dokümanlar uygun akademik kaynak gösterimi ile alıntılanabilir. Yazılı izin olmaksızın ticari amaçlarla çoğaltılamaz.</p>';
+        titleEl.textContent = CONTENT[lang].footer.terms;
+        bodyEl.innerHTML = lang === 'en'
+          ? `<p>All publications, analyses, and texts featured on this website are provided for open scholarly and educational purposes. Proper academic attribution is required for citation or quotation.</p>`
+          : `<p>Bu internet sitesinde yer alan tüm yayınlar, analizler ve metinler kamuya açık akademik ve eğitsel amaçlarla sunulmaktadır. Atıf veya alıntılarda uygun akademik kaynak gösterimi zorunludur.</p>`;
       }
       modal.classList.remove('hidden');
     }
 
     document.addEventListener('click', (e) => {
-      const articleLink = e.target.closest('[data-article]');
-      if (articleLink) {
-        e.preventDefault();
-        navigate('article', articleLink.getAttribute('data-article'));
-        return;
-      }
-
       const routeLink = e.target.closest('[data-route]');
       if (routeLink) {
         e.preventDefault();
         navigate(routeLink.getAttribute('data-route'));
+        return;
+      }
+
+      const articleLink = e.target.closest('[data-article]');
+      if (articleLink) {
+        e.preventDefault();
+        navigate('article', articleLink.getAttribute('data-article'));
         return;
       }
 
@@ -3473,47 +3522,51 @@
         return;
       }
 
+      const faqBtn = e.target.closest('[data-faq-index]');
+      if (faqBtn) {
+        const idx = parseInt(faqBtn.getAttribute('data-faq-index'), 10);
+        state.openFaq = state.openFaq === idx ? -1 : idx;
+        renderApp();
+        return;
+      }
+
       const legalBtn = e.target.closest('[data-legal]');
       if (legalBtn) {
         openLegalModal(legalBtn.getAttribute('data-legal'));
+        return;
       }
-    });
 
-    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-      const drawer = document.getElementById('mobile-menu-drawer');
-      state.mobileMenuOpen = !state.mobileMenuOpen;
-      drawer.classList.toggle('hidden', !state.mobileMenuOpen);
-    });
-
-    document.getElementById('legal-modal-close').addEventListener('click', () => {
-      document.getElementById('legal-modal').classList.add('hidden');
-    });
-
-    document.getElementById('legal-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'legal-modal') {
+      if (e.target.id === 'legal-modal-close' || e.target.id === 'legal-modal') {
         document.getElementById('legal-modal').classList.add('hidden');
       }
     });
 
-    window.addEventListener('popstate', () => {
-      const hash = window.location.hash.replace(/^#/, '');
-      if (hash.startsWith('article/')) {
-        navigate('article', hash.replace('article/', ''), false);
-      } else {
-        navigate(hash || 'home', null, false);
-      }
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      state.mobileMenuOpen = !state.mobileMenuOpen;
+      document.getElementById('mobile-menu-drawer').classList.toggle('hidden', !state.mobileMenuOpen);
     });
 
-    (function init() {
+    function parseHash() {
       const hash = window.location.hash.replace(/^#/, '');
-      if (hash.startsWith('article/')) {
+      if (!hash || hash === 'home') {
+        state.route = 'home';
+        state.articleId = null;
+      } else if (hash.startsWith('article/')) {
         state.route = 'article';
-        state.articleId = hash.replace('article/', '');
-      } else if (hash) {
+        state.articleId = hash.slice(8);
+      } else {
         state.route = hash;
+        state.articleId = null;
       }
+    }
+
+    window.addEventListener('hashchange', () => {
+      parseHash();
       renderApp();
-    })();
+    });
+
+    parseHash();
+    renderApp();
   </script>
 </body>
 </html>
